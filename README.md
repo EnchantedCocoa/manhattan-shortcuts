@@ -1,4 +1,4 @@
-# CUT·THRU — Manhattan shortcut map (prototype)
+# Manhattan Shortcuts (prototype)
 
 An interactive field guide to Manhattan's through-block passages: official passageways, POPS, underground concourses, pass-through lobbies, and discretionary garage cuts — with a reliability "line grammar" (solid = guaranteed, dashed = hours-bound, dotted = depends on who's at the desk) and a day + hour dial that re-renders passability for any day of the week.
 

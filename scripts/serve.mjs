@@ -27,4 +27,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain' }).end('not found');
   }
-}).listen(PORT, () => console.log(`CUT·THRU dev server → http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`Manhattan Shortcuts dev server → http://localhost:${PORT}`));

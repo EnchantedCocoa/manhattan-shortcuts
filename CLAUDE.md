@@ -1,4 +1,4 @@
-# CLAUDE.md — CUT·THRU build guide
+# CLAUDE.md — Manhattan Shortcuts build guide
 
 Interactive map of Manhattan pedestrian shortcuts (through-block passages) with a
 reliability model. Current state: Phase 1 complete — single-file front end in

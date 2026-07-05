@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "cutthru",
+      "name": "manhattan-shortcuts",
       "runtimeExecutable": "node",
       "runtimeArgs": ["scripts/serve.mjs", "8000"],
       "port": 8000

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CUT·THRU — A field guide to Manhattan's seams</title>
+<title>Manhattan Shortcuts — A field guide to Manhattan's seams</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,8 +41,8 @@
   #blade.hidden + #bladeToggle{left:12px}
   .wordmark{padding:22px 22px 6px}
   .wordmark h1{
-    font-weight:900;font-stretch:110%;font-size:34px;letter-spacing:.02em;
-    color:var(--bone);line-height:.95;
+    font-weight:900;font-stretch:110%;font-size:28px;letter-spacing:.01em;
+    color:var(--bone);line-height:1.05;
   }
   .wordmark h1 em{font-style:normal;color:var(--brass)}
   .wordmark p{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--dim);
@@ -202,7 +202,7 @@
 
 <aside id="blade">
   <div class="wordmark">
-    <h1>CUT<em>·</em>THRU</h1>
+    <h1>Manhattan<br><em>Shortcuts</em></h1>
     <p>A field guide to Manhattan's seams</p>
   </div>
   <div class="divider"></div>
@@ -435,7 +435,7 @@ const state = {
 };
 
 /* ---------- field reports: localStorage until the Phase 2 API exists ---------- */
-const REPORTS_KEY = 'cutthru.reports.v1';
+const REPORTS_KEY = 'manhattan-shortcuts.reports.v1';
 function loadReports(){
   try { state.verifies = JSON.parse(localStorage.getItem(REPORTS_KEY)) || {}; }
   catch(e){ state.verifies = {}; }
@@ -516,7 +516,7 @@ function initMap(){
 let baseTiles=null;
 
 /* ---------- dark basemap ---------- */
-const THEME_KEY='cutthru.darkmap';
+const THEME_KEY='manhattan-shortcuts.darkmap';
 function initialDark(){
   const s=localStorage.getItem(THEME_KEY);
   if(s==='1') return true;
@@ -666,7 +666,7 @@ function showDataBanner(msg){
    confirmed candidates turn brass and can be exported for seed curation. */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let CANDS = [];
-const CAND_KEY = 'cutthru.candidates.v1';
+const CAND_KEY = 'manhattan-shortcuts.candidates.v1';
 let candVerdicts = {};
 try { candVerdicts = JSON.parse(localStorage.getItem(CAND_KEY)) || {}; } catch(e){}
 const saveCandVerdicts = () => { try { localStorage.setItem(CAND_KEY, JSON.stringify(candVerdicts)); } catch(e){} };
@@ -833,7 +833,7 @@ darkSwitch.onclick=function(){
 keyable(darkSwitch);
 
 /* ---------- desktop ⇄ mobile layout ---------- */
-const LAYOUT_KEY='cutthru.layout';   // 'auto' | 'mobile' | 'desktop'
+const LAYOUT_KEY='manhattan-shortcuts.layout';   // 'auto' | 'mobile' | 'desktop'
 let layoutPref=localStorage.getItem(LAYOUT_KEY)||'auto';
 const layoutMobile=()=> layoutPref==='auto' ? innerWidth<760 : layoutPref==='mobile';
 function bladeArrow(){
