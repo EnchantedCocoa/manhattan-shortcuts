@@ -1,0 +1,4381 @@
+{
+ "fetched": "2026-07-05T03:40:45.667Z",
+ "source": "OpenStreetMap via Overpass API (ODbL)",
+ "corridors": 218,
+ "twoSided": 103,
+ "kept": 224,
+ "candidates": [
+  {
+   "id": "c-w5670657",
+   "name": "Joseph P. Ward Street",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0146924,
+     40.707428
+    ],
+    [
+     -74.0152562,
+     40.7076042
+    ]
+   ],
+   "note": "highway=residential · tunnel=building_passage · 51m"
+  },
+  {
+   "id": "c-w22927903",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.015055,
+     40.7073115
+    ],
+    [
+     -74.0153094,
+     40.7074663
+    ]
+   ],
+   "note": "highway=motorway_link · tunnel=building_passage · 27m"
+  },
+  {
+   "id": "c-w32959299",
+   "name": "FDR Drive",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9521063,
+     40.7651607
+    ],
+    [
+     -73.953183,
+     40.7639358
+    ],
+    [
+     -73.953636,
+     40.7634712
+    ]
+   ],
+   "note": "highway=motorway · tunnel=building_passage · 228m"
+  },
+  {
+   "id": "c-w32959795",
+   "name": "FDR Drive",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9558329,
+     40.7611782
+    ],
+    [
+     -73.9557176,
+     40.7612885
+    ],
+    [
+     -73.9555873,
+     40.7613986
+    ],
+    [
+     -73.9547614,
+     40.7621401
+    ],
+    [
+     -73.9545702,
+     40.7623056
+    ],
+    [
+     -73.9543747,
+     40.7624871
+    ],
+    [
+     -73.9542213,
+     40.7626399
+    ],
+    [
+     -73.9540532,
+     40.7628245
+    ],
+    [
+     -73.9535266,
+     40.7634207
+    ]
+   ],
+   "note": "highway=motorway · tunnel=building_passage · 317m"
+  },
+  {
+   "id": "c-w46165818",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0149227,
+     40.707202
+    ],
+    [
+     -74.0150455,
+     40.7072512
+    ],
+    [
+     -74.0151214,
+     40.7072763
+    ],
+    [
+     -74.0152037,
+     40.7073015
+    ],
+    [
+     -74.0152816,
+     40.7073197
+    ],
+    [
+     -74.0153613,
+     40.7073319
+    ]
+   ],
+   "note": "highway=motorway_link · tunnel=building_passage · 40m"
+  },
+  {
+   "id": "c-w46590825",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9376059,
+     40.8489142
+    ],
+    [
+     -73.9390319,
+     40.8491919
+    ],
+    [
+     -73.9390547,
+     40.8491953
+    ],
+    [
+     -73.939075,
+     40.8491971
+    ],
+    [
+     -73.9390952,
+     40.8491978
+    ],
+    [
+     -73.9391155,
+     40.8491976
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 131m"
+  },
+  {
+   "id": "c-w46591083",
+   "name": "Fort Washington Avenue",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9389575,
+     40.8492427
+    ],
+    [
+     -73.9389647,
+     40.8492248
+    ],
+    [
+     -73.9390146,
+     40.8491014
+    ],
+    [
+     -73.9390645,
+     40.8489777
+    ],
+    [
+     -73.9391062,
+     40.8488746
+    ],
+    [
+     -73.9391532,
+     40.848758
+    ],
+    [
+     -73.9391578,
+     40.8487467
+    ]
+   ],
+   "note": "highway=secondary · tunnel=building_passage · 58m"
+  },
+  {
+   "id": "c-w60096753",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9428885,
+     40.8478813
+    ],
+    [
+     -73.9429073,
+     40.8479401
+    ],
+    [
+     -73.9429126,
+     40.8480781
+    ],
+    [
+     -73.9429368,
+     40.8481917
+    ],
+    [
+     -73.9429663,
+     40.8483743
+    ],
+    [
+     -73.9429555,
+     40.8484352
+    ],
+    [
+     -73.9430119,
+     40.8484453
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 67m"
+  },
+  {
+   "id": "c-w108111427",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9723928,
+     40.7677423
+    ],
+    [
+     -73.9723728,
+     40.7677726
+    ],
+    [
+     -73.9721953,
+     40.7680098
+    ],
+    [
+     -73.9720206,
+     40.7682439
+    ],
+    [
+     -73.9720026,
+     40.768268
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 67m"
+  },
+  {
+   "id": "c-w108111428",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9720206,
+     40.7682439
+    ],
+    [
+     -73.9719491,
+     40.7682151
+    ],
+    [
+     -73.9718016,
+     40.7682446
+    ],
+    [
+     -73.9717627,
+     40.7682984
+    ],
+    [
+     -73.9714997,
+     40.7681884
+    ],
+    [
+     -73.971296,
+     40.7681034
+    ],
+    [
+     -73.9713407,
+     40.7680357
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 80m"
+  },
+  {
+   "id": "c-w108111445",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9723332,
+     40.7675986
+    ],
+    [
+     -73.9722952,
+     40.7675828
+    ],
+    [
+     -73.9718205,
+     40.7673853
+    ],
+    [
+     -73.9717666,
+     40.7674572
+    ],
+    [
+     -73.9717247,
+     40.7675187
+    ],
+    [
+     -73.9716729,
+     40.7675762
+    ],
+    [
+     -73.9716415,
+     40.7675767
+    ],
+    [
+     -73.9715822,
+     40.7675752
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 82m"
+  },
+  {
+   "id": "c-w108111449",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9722952,
+     40.7675828
+    ],
+    [
+     -73.9722536,
+     40.7676301
+    ],
+    [
+     -73.9722951,
+     40.7677397
+    ],
+    [
+     -73.9723728,
+     40.7677726
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 26m"
+  },
+  {
+   "id": "c-w128578940",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9787908,
+     40.7715168
+    ],
+    [
+     -73.9787868,
+     40.7716046
+    ],
+    [
+     -73.9787664,
+     40.7717512
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 26m"
+  },
+  {
+   "id": "c-w163630202",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9851597,
+     40.7560608
+    ],
+    [
+     -73.9855115,
+     40.7555764
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 61m"
+  },
+  {
+   "id": "c-w164632300",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9850108,
+     40.7609113
+    ],
+    [
+     -73.9853393,
+     40.7604506
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 58m"
+  },
+  {
+   "id": "c-w249664806",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.011334,
+     40.7287813
+    ],
+    [
+     -74.0114824,
+     40.7287909
+    ],
+    [
+     -74.0116354,
+     40.7288063
+    ],
+    [
+     -74.0118964,
+     40.7288408
+    ],
+    [
+     -74.0120234,
+     40.7288548
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 59m"
+  },
+  {
+   "id": "c-w250172275",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9740283,
+     40.7371168
+    ],
+    [
+     -73.9737037,
+     40.7369831
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 31m"
+  },
+  {
+   "id": "c-w265356029",
+   "name": "West 56th Street",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9940662,
+     40.7705629
+    ],
+    [
+     -73.9929594,
+     40.770095
+    ]
+   ],
+   "note": "highway=unclassified · tunnel=building_passage · 107m"
+  },
+  {
+   "id": "c-w304580881",
+   "name": "Coach Passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0013388,
+     40.7524017
+    ],
+    [
+     -74.0020432,
+     40.7526986
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 68m"
+  },
+  {
+   "id": "c-w336534267",
+   "name": "FDR Drive",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9570242,
+     40.7606729
+    ],
+    [
+     -73.9570394,
+     40.7606564
+    ],
+    [
+     -73.9570582,
+     40.7606398
+    ],
+    [
+     -73.9572928,
+     40.7604789
+    ]
+   ],
+   "note": "highway=tertiary · tunnel=building_passage · 31m"
+  },
+  {
+   "id": "c-w336534284",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9569555,
+     40.7606425
+    ],
+    [
+     -73.9569863,
+     40.7606112
+    ],
+    [
+     -73.957214,
+     40.7604442
+    ]
+   ],
+   "note": "highway=motorway_link · tunnel=building_passage · 31m"
+  },
+  {
+   "id": "c-w349598350",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9677662,
+     40.7508223
+    ],
+    [
+     -73.9677923,
+     40.7508338
+    ],
+    [
+     -73.9677117,
+     40.7509479
+    ],
+    [
+     -73.9677625,
+     40.750969
+    ],
+    [
+     -73.9678169,
+     40.7508958
+    ]
+   ],
+   "note": "highway=footway · indoor=yes · 31m"
+  },
+  {
+   "id": "c-w351652733",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0154513,
+     40.7070984
+    ],
+    [
+     -74.0153869,
+     40.7070841
+    ],
+    [
+     -74.0153252,
+     40.7070635
+    ],
+    [
+     -74.0152735,
+     40.7070374
+    ],
+    [
+     -74.0152256,
+     40.7070044
+    ],
+    [
+     -74.0151831,
+     40.7069665
+    ],
+    [
+     -74.0151468,
+     40.706928
+    ],
+    [
+     -74.0151129,
+     40.706886
+    ],
+    [
+     -74.01507,
+     40.7068265
+    ]
+   ],
+   "note": "highway=motorway_link · tunnel=building_passage · 46m"
+  },
+  {
+   "id": "c-w351656333",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.015422,
+     40.7071744
+    ],
+    [
+     -74.0152653,
+     40.7071506
+    ],
+    [
+     -74.0151844,
+     40.7071361
+    ],
+    [
+     -74.0151253,
+     40.7071223
+    ],
+    [
+     -74.015049,
+     40.7070935
+    ],
+    [
+     -74.0149812,
+     40.7070529
+    ]
+   ],
+   "note": "highway=motorway_link · tunnel=building_passage · 40m"
+  },
+  {
+   "id": "c-w369686013",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9741431,
+     40.7369035
+    ],
+    [
+     -73.9740727,
+     40.7370082
+    ],
+    [
+     -73.9739589,
+     40.736961
+    ],
+    [
+     -73.9739487,
+     40.7369759
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 26m"
+  },
+  {
+   "id": "c-w375313961",
+   "name": "Special Surgery Drive",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9531344,
+     40.7649788
+    ],
+    [
+     -73.952779,
+     40.7654571
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 61m"
+  },
+  {
+   "id": "c-w375316041",
+   "name": "FDR Drive",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9568408,
+     40.7605963
+    ],
+    [
+     -73.9571258,
+     40.7604092
+    ]
+   ],
+   "note": "highway=motorway · tunnel=building_passage · 32m"
+  },
+  {
+   "id": "c-w375316043",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.95703,
+     40.7603684
+    ],
+    [
+     -73.9567321,
+     40.7605494
+    ]
+   ],
+   "note": "highway=motorway_link · tunnel=building_passage · 32m"
+  },
+  {
+   "id": "c-w380991637",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9775157,
+     40.7529495
+    ],
+    [
+     -73.9776876,
+     40.7530218
+    ],
+    [
+     -73.9777819,
+     40.7530615
+    ],
+    [
+     -73.9777837,
+     40.7530623
+    ]
+   ],
+   "note": "highway=footway · tunnel=yes · indoor=yes · 26m"
+  },
+  {
+   "id": "c-w380992602",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9779672,
+     40.7527967
+    ],
+    [
+     -73.9778957,
+     40.7528464
+    ],
+    [
+     -73.9778242,
+     40.7529433
+    ],
+    [
+     -73.9776754,
+     40.7531451
+    ],
+    [
+     -73.977394,
+     40.7530274
+    ]
+   ],
+   "note": "highway=footway · indoor=yes · 73m"
+  },
+  {
+   "id": "c-w380995250",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9749933,
+     40.7552954
+    ],
+    [
+     -73.9755428,
+     40.7555171
+    ],
+    [
+     -73.9765715,
+     40.7559362
+    ]
+   ],
+   "note": "highway=footway · tunnel=yes · indoor=yes · 151m"
+  },
+  {
+   "id": "c-w441167004",
+   "name": "Waterside Plaza",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9741001,
+     40.737198
+    ],
+    [
+     -73.973618,
+     40.7378624
+    ],
+    [
+     -73.9734702,
+     40.7380663
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 110m"
+  },
+  {
+   "id": "c-w458448234",
+   "name": "6½ Avenue",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9799444,
+     40.7637207
+    ],
+    [
+     -73.9803085,
+     40.763217
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · covered=yes · 64m"
+  },
+  {
+   "id": "c-w458448237",
+   "name": "6½ Avenue",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9812767,
+     40.7617627
+    ],
+    [
+     -73.9815958,
+     40.7613257
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · covered=yes · 56m"
+  },
+  {
+   "id": "c-w464902520",
+   "name": "Pennsylvania Plaza",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9925198,
+     40.7503748
+    ],
+    [
+     -73.9927978,
+     40.7499884
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 49m"
+  },
+  {
+   "id": "c-w473560240",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9773739,
+     40.7526231
+    ],
+    [
+     -73.9778368,
+     40.7528208
+    ]
+   ],
+   "note": "highway=footway · indoor=yes · 45m"
+  },
+  {
+   "id": "c-w473560251",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9779672,
+     40.7527967
+    ],
+    [
+     -73.9781652,
+     40.7525218
+    ]
+   ],
+   "note": "highway=footway · indoor=yes · 35m"
+  },
+  {
+   "id": "c-w473560465",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9772127,
+     40.752762
+    ],
+    [
+     -73.9772569,
+     40.7527025
+    ],
+    [
+     -73.9772857,
+     40.7526638
+    ],
+    [
+     -73.97733,
+     40.7526043
+    ],
+    [
+     -73.9774873,
+     40.7523933
+    ],
+    [
+     -73.9774925,
+     40.7523863
+    ],
+    [
+     -73.9775646,
+     40.7522738
+    ],
+    [
+     -73.9775815,
+     40.7522481
+    ]
+   ],
+   "note": "highway=footway · indoor=yes · 65m"
+  },
+  {
+   "id": "c-w499334656",
+   "name": "Waterside Plaza",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9731531,
+     40.7383996
+    ],
+    [
+     -73.9734142,
+     40.7380428
+    ],
+    [
+     -73.9734623,
+     40.7379877
+    ],
+    [
+     -73.9735003,
+     40.7379431
+    ],
+    [
+     -73.9735719,
+     40.737844
+    ],
+    [
+     -73.974053,
+     40.7371783
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 156m"
+  },
+  {
+   "id": "c-w513706050",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9893407,
+     40.7576764
+    ],
+    [
+     -73.9893722,
+     40.7576897
+    ],
+    [
+     -73.9893645,
+     40.7576999
+    ],
+    [
+     -73.9893128,
+     40.7577686
+    ],
+    [
+     -73.9892777,
+     40.7577549
+    ],
+    [
+     -73.9893262,
+     40.7576892
+    ],
+    [
+     -73.9893645,
+     40.7576999
+    ]
+   ],
+   "note": "highway=footway · tunnel=yes · indoor=yes · 28m"
+  },
+  {
+   "id": "c-w513706051",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9900814,
+     40.7569542
+    ],
+    [
+     -73.9900474,
+     40.7569399
+    ],
+    [
+     -73.9900391,
+     40.7569507
+    ],
+    [
+     -73.9899862,
+     40.7570194
+    ],
+    [
+     -73.9900208,
+     40.7570327
+    ],
+    [
+     -73.9900705,
+     40.7569647
+    ],
+    [
+     -73.9900391,
+     40.7569507
+    ]
+   ],
+   "note": "highway=footway · tunnel=yes · indoor=yes · 28m"
+  },
+  {
+   "id": "c-w527872552",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9733018,
+     40.7398223
+    ],
+    [
+     -73.9733262,
+     40.7396998
+    ],
+    [
+     -73.9733731,
+     40.7395135
+    ],
+    [
+     -73.9734395,
+     40.7393045
+    ],
+    [
+     -73.9734924,
+     40.7393067
+    ],
+    [
+     -73.9735009,
+     40.7392977
+    ],
+    [
+     -73.9735335,
+     40.7392635
+    ],
+    [
+     -73.9735801,
+     40.7392147
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 76m"
+  },
+  {
+   "id": "c-w527872561",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9737245,
+     40.7389804
+    ],
+    [
+     -73.9742018,
+     40.7383361
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 82m"
+  },
+  {
+   "id": "c-w541614942",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9738749,
+     40.7363988
+    ],
+    [
+     -73.9738526,
+     40.7363409
+    ],
+    [
+     -73.9733655,
+     40.7361275
+    ],
+    [
+     -73.9733559,
+     40.7361406
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 56m"
+  },
+  {
+   "id": "c-w577830782",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0036586,
+     40.7601885
+    ],
+    [
+     -74.0032986,
+     40.760687
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 63m"
+  },
+  {
+   "id": "c-w577845376",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0033529,
+     40.7607091
+    ],
+    [
+     -74.0032986,
+     40.760687
+    ],
+    [
+     -74.0030566,
+     40.7605805
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 29m"
+  },
+  {
+   "id": "c-w602249429",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0116105,
+     40.7008035
+    ],
+    [
+     -74.0116156,
+     40.7008432
+    ],
+    [
+     -74.0116295,
+     40.7008955
+    ],
+    [
+     -74.0116112,
+     40.7012636
+    ],
+    [
+     -74.011617,
+     40.7013233
+    ],
+    [
+     -74.0116322,
+     40.7013739
+    ]
+   ],
+   "note": "highway=footway · indoor=yes · 64m"
+  },
+  {
+   "id": "c-w626739791",
+   "name": "West 41st Street",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9904289,
+     40.7566313
+    ],
+    [
+     -73.9915754,
+     40.7571224
+    ]
+   ],
+   "note": "highway=unclassified · tunnel=building_passage · 111m"
+  },
+  {
+   "id": "c-w672083217",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9612379,
+     40.7587479
+    ],
+    [
+     -73.9610378,
+     40.7590262
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 35m"
+  },
+  {
+   "id": "c-w675937256",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.996713,
+     40.7147543
+    ],
+    [
+     -73.9970116,
+     40.7143443
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 52m"
+  },
+  {
+   "id": "c-w680272480",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9947212,
+     40.7141779
+    ],
+    [
+     -73.9942722,
+     40.7142095
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 38m"
+  },
+  {
+   "id": "c-w698886420",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.97924,
+     40.7102201
+    ],
+    [
+     -73.9792627,
+     40.710448
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 25m"
+  },
+  {
+   "id": "c-w712156463",
+   "name": "East 70th Street",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9539504,
+     40.7652254
+    ],
+    [
+     -73.9539123,
+     40.7652095
+    ],
+    [
+     -73.9538846,
+     40.7651978
+    ],
+    [
+     -73.9533799,
+     40.7649858
+    ]
+   ],
+   "note": "highway=unclassified · tunnel=building_passage · 55m"
+  },
+  {
+   "id": "c-w760075311",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9705676,
+     40.7481588
+    ],
+    [
+     -73.9709142,
+     40.7476908
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 60m"
+  },
+  {
+   "id": "c-w796338422",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9826808,
+     40.7707921
+    ],
+    [
+     -73.9827198,
+     40.7707376
+    ],
+    [
+     -73.9828404,
+     40.7705686
+    ],
+    [
+     -73.9827831,
+     40.7705476
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 34m"
+  },
+  {
+   "id": "c-w801785317",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9145352,
+     40.8667344
+    ],
+    [
+     -73.9155877,
+     40.8652951
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 183m"
+  },
+  {
+   "id": "c-w801785319",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9156418,
+     40.865318
+    ],
+    [
+     -73.9145886,
+     40.8667569
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 183m"
+  },
+  {
+   "id": "c-w801785320",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9146426,
+     40.8667797
+    ],
+    [
+     -73.9156953,
+     40.8653405
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 183m"
+  },
+  {
+   "id": "c-w801785323",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9157587,
+     40.8653673
+    ],
+    [
+     -73.9147043,
+     40.8668058
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 183m"
+  },
+  {
+   "id": "c-w801785324",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9147576,
+     40.8668283
+    ],
+    [
+     -73.9158128,
+     40.8653901
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 183m"
+  },
+  {
+   "id": "c-w801785326",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9158683,
+     40.8654135
+    ],
+    [
+     -73.9148118,
+     40.8668511
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 183m"
+  },
+  {
+   "id": "c-w801785328",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9161534,
+     40.8654072
+    ],
+    [
+     -73.9151513,
+     40.8667599
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 172m"
+  },
+  {
+   "id": "c-w801785329",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.916099,
+     40.8653842
+    ],
+    [
+     -73.9150973,
+     40.8667383
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 173m"
+  },
+  {
+   "id": "c-w801785330",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9160453,
+     40.8653615
+    ],
+    [
+     -73.9150469,
+     40.866721
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 173m"
+  },
+  {
+   "id": "c-w801785331",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9151867,
+     40.8671628
+    ],
+    [
+     -73.9161511,
+     40.8658425
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 168m"
+  },
+  {
+   "id": "c-w801785332",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9152533,
+     40.8671889
+    ],
+    [
+     -73.9162143,
+     40.8658692
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 168m"
+  },
+  {
+   "id": "c-w801785333",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.91532,
+     40.8672169
+    ],
+    [
+     -73.9162702,
+     40.8658928
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 168m"
+  },
+  {
+   "id": "c-w801785334",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9153817,
+     40.8672468
+    ],
+    [
+     -73.9163461,
+     40.8659248
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 168m"
+  },
+  {
+   "id": "c-w801785335",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9154412,
+     40.867278
+    ],
+    [
+     -73.9164129,
+     40.865953
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 168m"
+  },
+  {
+   "id": "c-w801785336",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9155125,
+     40.8673047
+    ],
+    [
+     -73.9164767,
+     40.8659799
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 168m"
+  },
+  {
+   "id": "c-w801785337",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9155841,
+     40.8673271
+    ],
+    [
+     -73.916549,
+     40.8660104
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 167m"
+  },
+  {
+   "id": "c-w801785338",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9157149,
+     40.8673849
+    ],
+    [
+     -73.916676,
+     40.8660641
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 168m"
+  },
+  {
+   "id": "c-w801785339",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9157815,
+     40.8674148
+    ],
+    [
+     -73.9167506,
+     40.8660955
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 168m"
+  },
+  {
+   "id": "c-w801785340",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9159221,
+     40.8674632
+    ],
+    [
+     -73.9168794,
+     40.8661499
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 167m"
+  },
+  {
+   "id": "c-w801785342",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9156155,
+     40.8677584
+    ],
+    [
+     -73.9158481,
+     40.8674428
+    ],
+    [
+     -73.916813,
+     40.8661219
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 208m"
+  },
+  {
+   "id": "c-w801785343",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9166114,
+     40.8660368
+    ],
+    [
+     -73.9156458,
+     40.8673588
+    ],
+    [
+     -73.9154152,
+     40.8676739
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 208m"
+  },
+  {
+   "id": "c-w808614637",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9321609,
+     40.8345696
+    ],
+    [
+     -73.931482,
+     40.8369903
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 275m"
+  },
+  {
+   "id": "c-w808614638",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9322505,
+     40.8345843
+    ],
+    [
+     -73.9315658,
+     40.8370041
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 275m"
+  },
+  {
+   "id": "c-w808614639",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9330247,
+     40.8333855
+    ],
+    [
+     -73.932322,
+     40.835892
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 285m"
+  },
+  {
+   "id": "c-w808614640",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9329781,
+     40.833378
+    ],
+    [
+     -73.9322629,
+     40.8358824
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 285m"
+  },
+  {
+   "id": "c-w808614641",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9329067,
+     40.8333664
+    ],
+    [
+     -73.9322037,
+     40.8358728
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 285m"
+  },
+  {
+   "id": "c-w808614642",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9328551,
+     40.8333747
+    ],
+    [
+     -73.9321446,
+     40.8358633
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 283m"
+  },
+  {
+   "id": "c-w808614643",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.932781,
+     40.833346
+    ],
+    [
+     -73.9320855,
+     40.8358537
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 285m"
+  },
+  {
+   "id": "c-w808614644",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9327266,
+     40.8333371
+    ],
+    [
+     -73.9320264,
+     40.8358441
+    ]
+   ],
+   "note": "highway= · tunnel=building_passage · 285m"
+  },
+  {
+   "id": "c-w816289253",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9339896,
+     40.8590662
+    ],
+    [
+     -73.933881,
+     40.8592206
+    ],
+    [
+     -73.9327029,
+     40.8589031
+    ]
+   ],
+   "note": "highway=footway · tunnel=yes · indoor=yes · 125m"
+  },
+  {
+   "id": "c-w818557076",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9875202,
+     40.7698032
+    ],
+    [
+     -73.987424,
+     40.7699346
+    ],
+    [
+     -73.9873285,
+     40.7700648
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · covered=arcade · 33m"
+  },
+  {
+   "id": "c-w869975194",
+   "name": "Canal Arcade",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9966142,
+     40.7156914
+    ],
+    [
+     -73.9973015,
+     40.7159364
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · covered=yes · 64m"
+  },
+  {
+   "id": "c-w890862713",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9941277,
+     40.7131201
+    ],
+    [
+     -73.9941219,
+     40.713121
+    ],
+    [
+     -73.9937047,
+     40.7131594
+    ],
+    [
+     -73.9936899,
+     40.7131608
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 37m"
+  },
+  {
+   "id": "c-w890862717",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9940704,
+     40.7138443
+    ],
+    [
+     -73.9945079,
+     40.7137967
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 37m"
+  },
+  {
+   "id": "c-w890862718",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9944094,
+     40.7136217
+    ],
+    [
+     -73.9944041,
+     40.7136223
+    ],
+    [
+     -73.9939798,
+     40.7136566
+    ],
+    [
+     -73.9939665,
+     40.7136576
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 38m"
+  },
+  {
+   "id": "c-w890862727",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9940569,
+     40.7129984
+    ],
+    [
+     -73.9936399,
+     40.713037
+    ],
+    [
+     -73.9936219,
+     40.7130387
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 37m"
+  },
+  {
+   "id": "c-w890862741",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9921867,
+     40.710461
+    ],
+    [
+     -73.9920651,
+     40.7098857
+    ],
+    [
+     -73.9920615,
+     40.7098688
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 67m"
+  },
+  {
+   "id": "c-w891074525",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0096408,
+     40.7074439
+    ],
+    [
+     -74.0099116,
+     40.7076061
+    ],
+    [
+     -74.0100837,
+     40.7077091
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 48m"
+  },
+  {
+   "id": "c-w893536731",
+   "name": "Harrison Street",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.012126,
+     40.718906
+    ],
+    [
+     -74.0117067,
+     40.718875
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 36m"
+  },
+  {
+   "id": "c-w904126542",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9853052,
+     40.7563173
+    ],
+    [
+     -73.9849586,
+     40.7568036
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 61m"
+  },
+  {
+   "id": "c-w904942320",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.005499,
+     40.7112098
+    ],
+    [
+     -74.0059938,
+     40.7109057
+    ],
+    [
+     -74.0060053,
+     40.7108986
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 55m"
+  },
+  {
+   "id": "c-w910349557",
+   "name": "FDR Drive",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.953636,
+     40.7634712
+    ],
+    [
+     -73.9537451,
+     40.7633484
+    ],
+    [
+     -73.954236,
+     40.7627954
+    ],
+    [
+     -73.9544154,
+     40.7626076
+    ],
+    [
+     -73.954583,
+     40.7624484
+    ],
+    [
+     -73.9547847,
+     40.7622658
+    ],
+    [
+     -73.9556939,
+     40.7614445
+    ],
+    [
+     -73.9559451,
+     40.7612292
+    ]
+   ],
+   "note": "highway=motorway · tunnel=building_passage · 317m"
+  },
+  {
+   "id": "c-w910349558",
+   "name": "FDR Drive",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9535266,
+     40.7634207
+    ],
+    [
+     -73.9519986,
+     40.7651059
+    ]
+   ],
+   "note": "highway=motorway · tunnel=building_passage · 227m"
+  },
+  {
+   "id": "c-w972373782",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9941219,
+     40.713121
+    ],
+    [
+     -73.9941334,
+     40.7131415
+    ],
+    [
+     -73.9942316,
+     40.7133156
+    ],
+    [
+     -73.9942695,
+     40.7133828
+    ],
+    [
+     -73.9943992,
+     40.7136128
+    ],
+    [
+     -73.9944041,
+     40.7136223
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 61m"
+  },
+  {
+   "id": "c-w972373786",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9942365,
+     40.7133141
+    ],
+    [
+     -73.9942316,
+     40.7133156
+    ],
+    [
+     -73.9938427,
+     40.7134353
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 36m"
+  },
+  {
+   "id": "c-w972373787",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9938797,
+     40.7135017
+    ],
+    [
+     -73.9942695,
+     40.7133828
+    ],
+    [
+     -73.9942743,
+     40.7133813
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 36m"
+  },
+  {
+   "id": "c-w1015725200",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0040566,
+     40.711681
+    ],
+    [
+     -74.0039321,
+     40.7117305
+    ],
+    [
+     -74.003763,
+     40.7118065
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 28m"
+  },
+  {
+   "id": "c-w1016693504",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0033635,
+     40.7128404
+    ],
+    [
+     -74.0037505,
+     40.7130151
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 38m"
+  },
+  {
+   "id": "c-w1016693512",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0038008,
+     40.7129605
+    ],
+    [
+     -74.0034158,
+     40.7127836
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 38m"
+  },
+  {
+   "id": "c-w1016693514",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0037009,
+     40.7130683
+    ],
+    [
+     -74.0033152,
+     40.7128942
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 38m"
+  },
+  {
+   "id": "c-w1021536533",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0013603,
+     40.7572417
+    ],
+    [
+     -74.0018518,
+     40.7565619
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 86m"
+  },
+  {
+   "id": "c-w1021536534",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0014554,
+     40.7572815
+    ],
+    [
+     -74.0019554,
+     40.7566052
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 86m"
+  },
+  {
+   "id": "c-w1021536549",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0015273,
+     40.7573116
+    ],
+    [
+     -74.0020212,
+     40.7566327
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 86m"
+  },
+  {
+   "id": "c-w1021536608",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0013012,
+     40.7572169
+    ],
+    [
+     -74.0017898,
+     40.756536
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 86m"
+  },
+  {
+   "id": "c-w1023877019",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0104424,
+     40.7423477
+    ],
+    [
+     -74.0107684,
+     40.7424841
+    ],
+    [
+     -74.0107925,
+     40.7424909
+    ],
+    [
+     -74.0108174,
+     40.7424945
+    ],
+    [
+     -74.0108495,
+     40.7424932
+    ],
+    [
+     -74.0108826,
+     40.7424838
+    ],
+    [
+     -74.0109112,
+     40.7424689
+    ],
+    [
+     -74.010934,
+     40.7424524
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 47m"
+  },
+  {
+   "id": "c-w1023877021",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0107179,
+     40.7417198
+    ],
+    [
+     -74.0109417,
+     40.7418245
+    ],
+    [
+     -74.0110261,
+     40.741864
+    ],
+    [
+     -74.011068,
+     40.7418882
+    ],
+    [
+     -74.011109,
+     40.7419262
+    ],
+    [
+     -74.0111378,
+     40.7419796
+    ],
+    [
+     -74.0111476,
+     40.7420418
+    ],
+    [
+     -74.0111386,
+     40.742109
+    ],
+    [
+     -74.0111115,
+     40.742183
+    ],
+    [
+     -74.011085,
+     40.7422434
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 77m"
+  },
+  {
+   "id": "c-w1063736871",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9793916,
+     40.7101581
+    ],
+    [
+     -73.979235,
+     40.7101681
+    ],
+    [
+     -73.9790718,
+     40.7101781
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 27m"
+  },
+  {
+   "id": "c-w1081036142",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9392371,
+     40.8488607
+    ],
+    [
+     -73.939191,
+     40.8488442
+    ],
+    [
+     -73.939147,
+     40.8488299
+    ],
+    [
+     -73.939101,
+     40.8488187
+    ],
+    [
+     -73.9377348,
+     40.848534
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 132m"
+  },
+  {
+   "id": "c-w1111013653",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9539962,
+     40.7651633
+    ],
+    [
+     -73.9534265,
+     40.7649237
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 55m"
+  },
+  {
+   "id": "c-w1111013655",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9533436,
+     40.7650504
+    ],
+    [
+     -73.9539061,
+     40.7652879
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 54m"
+  },
+  {
+   "id": "c-w1111728812",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.967383,
+     40.7845234
+    ],
+    [
+     -73.9670569,
+     40.7843345
+    ]
+   ],
+   "note": "highway=footway · tunnel=yes · covered=yes · 35m"
+  },
+  {
+   "id": "c-w1111728815",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9673092,
+     40.784597
+    ],
+    [
+     -73.9669978,
+     40.784418
+    ]
+   ],
+   "note": "highway=footway · tunnel=yes · covered=yes · 33m"
+  },
+  {
+   "id": "c-w1111948689",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9382576,
+     40.8063655
+    ],
+    [
+     -73.9379986,
+     40.8062508
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 25m"
+  },
+  {
+   "id": "c-w1126410076",
+   "name": "Dey Street Passageway",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0091662,
+     40.7104493
+    ],
+    [
+     -74.0094626,
+     40.7104199
+    ],
+    [
+     -74.0096721,
+     40.7105161
+    ],
+    [
+     -74.009707,
+     40.7105322
+    ],
+    [
+     -74.0107107,
+     40.7109931
+    ]
+   ],
+   "note": "highway=footway · tunnel=passage · indoor=yes · 148m"
+  },
+  {
+   "id": "c-w1131766406",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9826202,
+     40.7590793
+    ],
+    [
+     -73.9829,
+     40.7586967
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 49m"
+  },
+  {
+   "id": "c-w1185795655",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.013026,
+     40.7005491
+    ],
+    [
+     -74.0131173,
+     40.7012525
+    ],
+    [
+     -74.0131156,
+     40.7013356
+    ],
+    [
+     -74.0131079,
+     40.7014245
+    ],
+    [
+     -74.0131066,
+     40.7014323
+    ]
+   ],
+   "note": "highway=footway · indoor=yes · 99m"
+  },
+  {
+   "id": "c-w1198651622",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9943622,
+     40.7039221
+    ],
+    [
+     -73.9941204,
+     40.7040991
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 28m"
+  },
+  {
+   "id": "c-w1201126564",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0020123,
+     40.753839
+    ],
+    [
+     -74.0020056,
+     40.7538148
+    ],
+    [
+     -74.0020084,
+     40.7537886
+    ],
+    [
+     -74.0020158,
+     40.7537623
+    ],
+    [
+     -74.0020345,
+     40.7537363
+    ],
+    [
+     -74.0020615,
+     40.7537156
+    ],
+    [
+     -74.0020714,
+     40.753712
+    ],
+    [
+     -74.0021007,
+     40.7537014
+    ],
+    [
+     -74.0021402,
+     40.7536962
+    ],
+    [
+     -74.0021754,
+     40.7536986
+    ],
+    [
+     -74.0022144,
+     40.7537052
+    ],
+    [
+     -74.0022518,
+     40.75372
+    ],
+    [
+     -74.0022745,
+     40.753737
+    ],
+    [
+     -74.0022934,
+     40.7537648
+    ],
+    [
+     -74.0022975,
+     40.7537945
+    ],
+    [
+     -74.0022909,
+     40.7538202
+    ],
+    [
+     -74.0022826,
+     40.7538361
+    ],
+    [
+     -74.0022719,
+     40.7538409
+    ],
+    [
+     -74.0022582,
+     40.7538399
+    ],
+    [
+     -74.0022285,
+     40.7538292
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 51m"
+  },
+  {
+   "id": "c-w1201126577",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0024323,
+     40.7538225
+    ],
+    [
+     -74.0024143,
+     40.7537774
+    ],
+    [
+     -74.0023862,
+     40.7537341
+    ],
+    [
+     -74.002349,
+     40.7536948
+    ],
+    [
+     -74.002303,
+     40.7536587
+    ],
+    [
+     -74.0022687,
+     40.7536428
+    ],
+    [
+     -74.0022592,
+     40.7536384
+    ],
+    [
+     -74.0021971,
+     40.753625
+    ],
+    [
+     -74.0021449,
+     40.7536227
+    ],
+    [
+     -74.0020951,
+     40.7536303
+    ],
+    [
+     -74.0020444,
+     40.7536439
+    ],
+    [
+     -74.0019901,
+     40.7536723
+    ],
+    [
+     -74.0019348,
+     40.7537155
+    ],
+    [
+     -74.0019033,
+     40.7537498
+    ],
+    [
+     -74.0018875,
+     40.7537679
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 64m"
+  },
+  {
+   "id": "c-w1203138869",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0023669,
+     40.7527284
+    ],
+    [
+     -74.0021067,
+     40.7526183
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 25m"
+  },
+  {
+   "id": "c-w1220054813",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9744022,
+     40.7607055
+    ],
+    [
+     -73.9747877,
+     40.760867
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 37m"
+  },
+  {
+   "id": "c-w1222160772",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0111662,
+     40.7477235
+    ],
+    [
+     -74.010751,
+     40.7476791
+    ],
+    [
+     -74.0093911,
+     40.7475337
+    ],
+    [
+     -74.0091213,
+     40.7475015
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 174m"
+  },
+  {
+   "id": "c-w1222160773",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0084583,
+     40.7464824
+    ],
+    [
+     -74.0092337,
+     40.7465724
+    ],
+    [
+     -74.0092898,
+     40.7465724
+    ],
+    [
+     -74.0093874,
+     40.7466359
+    ],
+    [
+     -74.010884,
+     40.7468021
+    ],
+    [
+     -74.0111499,
+     40.7468316
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 232m"
+  },
+  {
+   "id": "c-w1222160774",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.008665,
+     40.7454552
+    ],
+    [
+     -74.0087429,
+     40.7454879
+    ],
+    [
+     -74.009244,
+     40.7455297
+    ],
+    [
+     -74.0093096,
+     40.7455315
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 56m"
+  },
+  {
+   "id": "c-w1226355052",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0069527,
+     40.708406
+    ],
+    [
+     -74.0074539,
+     40.7083672
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 42m"
+  },
+  {
+   "id": "c-w1227811472",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0140258,
+     40.7072648
+    ],
+    [
+     -74.0145812,
+     40.7074626
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 52m"
+  },
+  {
+   "id": "c-w1235023055",
+   "name": "Harrison Street",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.0120768,
+     40.7191305
+    ],
+    [
+     -74.0116657,
+     40.7190607
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 36m"
+  },
+  {
+   "id": "c-w1239798135",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9923761,
+     40.7109354
+    ],
+    [
+     -73.9928781,
+     40.7107683
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 46m"
+  },
+  {
+   "id": "c-w1239993479",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.992821,
+     40.7106642
+    ],
+    [
+     -73.9923212,
+     40.7108355
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 46m"
+  },
+  {
+   "id": "c-w1247283096",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9390721,
+     40.8492459
+    ],
+    [
+     -73.9392337,
+     40.8488387
+    ]
+   ],
+   "note": "highway=footway · tunnel=building_passage · 47m"
+  },
+  {
+   "id": "c-w1252123738",
+   "name": "Mapped corridor",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -73.9947795,
+     40.7142813
+    ],
+    [
+     -73.9943358,
+     40.7143208
+    ]
+   ],
+   "note": "highway=footway · covered=yes · 38m"
+  },
+  {
+   "id": "c-w1253330790",
+   "name": "Building passage",
+   "src": "osm-corridor",
+   "path": [
+    [
+     -74.003496,
+     40.750794
+    ],
+    [
+     -74.0031467,
+     40.7512687
+    ]
+   ],
+   "note": "highway=service · tunnel=building_passage · 60m"
+  },
+  {
+   "id": "c-b40010489",
+   "name": "One Seaport Plaza — doors 55m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0042706,
+     40.7071471
+    ],
+    [
+     -74.0047743,
+     40.7068357
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b48869328",
+   "name": "United Nations Headquarters — doors 217m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9673911,
+     40.7505251
+    ],
+    [
+     -73.9683894,
+     40.7487232
+    ]
+   ],
+   "note": "building=public"
+  },
+  {
+   "id": "c-b75309475",
+   "name": "Goldman Sachs Tower — doors 72m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0142294,
+     40.7142037
+    ],
+    [
+     -74.0140615,
+     40.7148362
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b75363907",
+   "name": "Javits Federal Building — doors 94m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0044264,
+     40.7150689
+    ],
+    [
+     -74.0038296,
+     40.7157781
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b86216907",
+   "name": "General Motors Building — doors 46m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9725921,
+     40.7639307
+    ],
+    [
+     -73.9728557,
+     40.7635735
+    ]
+   ],
+   "note": "building=commercial"
+  },
+  {
+   "id": "c-b108160358",
+   "name": "Port Authority Bus Terminal — doors 134m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9906406,
+     40.7574349
+    ],
+    [
+     -73.9907202,
+     40.7562352
+    ]
+   ],
+   "note": "building=transportation · amenity=bus_station"
+  },
+  {
+   "id": "c-b155429480",
+   "name": "20 Exchange Place — doors 67m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0098969,
+     40.7052961
+    ],
+    [
+     -74.0091232,
+     40.7054304
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b155440973",
+   "name": "2 Broadway — doors 48m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0131516,
+     40.704595
+    ],
+    [
+     -74.0125878,
+     40.7046336
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b157001066",
+   "name": "One New York Plaza — doors 62m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.011954,
+     40.7024087
+    ],
+    [
+     -74.0125237,
+     40.7020626
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b162615417",
+   "name": "East 44th Street — doors 46m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9739747,
+     40.7529034
+    ],
+    [
+     -73.9742416,
+     40.7525379
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b167923911",
+   "name": "Deutsche Bank Center — doors 130m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9824667,
+     40.768918
+    ],
+    [
+     -73.9831103,
+     40.7678572
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b247867323",
+   "name": "240 Centre Street — doors 51m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9982143,
+     40.719738
+    ],
+    [
+     -73.9980486,
+     40.7201826
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b248143475",
+   "name": "Windsor Court — doors 52m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9802348,
+     40.7444328
+    ],
+    [
+     -73.9803612,
+     40.7448938
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b248773600",
+   "name": "Unnamed building — doors 53m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9907622,
+     40.7366794
+    ],
+    [
+     -73.9913351,
+     40.7368723
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b249664621",
+   "name": "7 Hudson Square — doors 122m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0073365,
+     40.7262148
+    ],
+    [
+     -74.0059054,
+     40.7260747
+    ]
+   ],
+   "note": "building=commercial"
+  },
+  {
+   "id": "c-b249847972",
+   "name": "Health Building — doors 62m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0026419,
+     40.7158268
+    ],
+    [
+     -74.0020144,
+     40.7155299
+    ]
+   ],
+   "note": "building=government"
+  },
+  {
+   "id": "c-b250269563",
+   "name": "Unnamed building — doors 48m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0075996,
+     40.7148703
+    ],
+    [
+     -74.0073568,
+     40.715257
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b260437634",
+   "name": "180 Maiden Lane — doors 70m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0050474,
+     40.7052299
+    ],
+    [
+     -74.0058809,
+     40.7052541
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b264627643",
+   "name": "Unnamed building — doors 153m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0108088,
+     40.7434309
+    ],
+    [
+     -74.009038,
+     40.743128
+    ]
+   ],
+   "note": "building=retail"
+  },
+  {
+   "id": "c-b264656626",
+   "name": "30 Hudson Yards — doors 112m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9998379,
+     40.7538936
+    ],
+    [
+     -74.0010007,
+     40.7543909
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b264667030",
+   "name": "James A. Farley Building — doors 247m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9944119,
+     40.751436
+    ],
+    [
+     -73.9973371,
+     40.7515563
+    ]
+   ],
+   "note": "building=commercial"
+  },
+  {
+   "id": "c-b265147971",
+   "name": "Unnamed building — doors 62m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9780746,
+     40.7648491
+    ],
+    [
+     -73.9777796,
+     40.7653571
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b265260927",
+   "name": "Murray Hill Substation — doors 58m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9874254,
+     40.7470638
+    ],
+    [
+     -73.9877069,
+     40.7465918
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b265302051",
+   "name": "Old Navy — doors 65m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9903887,
+     40.7501205
+    ],
+    [
+     -73.9897917,
+     40.7504851
+    ]
+   ],
+   "note": "building=retail · shop=clothes"
+  },
+  {
+   "id": "c-b265302069",
+   "name": "Macy's — doors 141m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.988011,
+     40.7503834
+    ],
+    [
+     -73.9896221,
+     40.7507299
+    ]
+   ],
+   "note": "building=yes · shop=department_store"
+  },
+  {
+   "id": "c-b265354527",
+   "name": "David Geffen Hall — doors 84m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9832136,
+     40.7724983
+    ],
+    [
+     -73.9830558,
+     40.773244
+    ]
+   ],
+   "note": "building=yes · amenity=theatre"
+  },
+  {
+   "id": "c-b265354529",
+   "name": "Leon Lowenstein Center — doors 69m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9845334,
+     40.770843
+    ],
+    [
+     -73.9845945,
+     40.7702203
+    ]
+   ],
+   "note": "building=university"
+  },
+  {
+   "id": "c-b265354533",
+   "name": "140 West 62nd Street — doors 63m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9845149,
+     40.7714137
+    ],
+    [
+     -73.9845334,
+     40.770843
+    ]
+   ],
+   "note": "building=university"
+  },
+  {
+   "id": "c-b265357846",
+   "name": "Intrepid Museum — doors 45m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9996984,
+     40.7646848
+    ],
+    [
+     -73.9992798,
+     40.7644309
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b265357849",
+   "name": "Unnamed building — doors 216m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0005078,
+     40.7665248
+    ],
+    [
+     -73.9981698,
+     40.7657232
+    ]
+   ],
+   "note": "building=transportation"
+  },
+  {
+   "id": "c-b265875648",
+   "name": "One Vanderbilt — doors 61m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9782525,
+     40.7531617
+    ],
+    [
+     -73.9786885,
+     40.7527213
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b266010441",
+   "name": "Park Avenue Plaza — doors 62m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9736844,
+     40.7587816
+    ],
+    [
+     -73.9735489,
+     40.7593295
+    ]
+   ],
+   "note": "building=commercial"
+  },
+  {
+   "id": "c-b266034050",
+   "name": "Lyric Theatre — doors 61m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9876789,
+     40.7564984
+    ],
+    [
+     -73.9872927,
+     40.7569661
+    ]
+   ],
+   "note": "building=yes · amenity=theatre"
+  },
+  {
+   "id": "c-b266143358",
+   "name": "West 41st Street — doors 62m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9888188,
+     40.7566768
+    ],
+    [
+     -73.9881728,
+     40.7564088
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b266155272",
+   "name": "Unnamed building — doors 61m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9827805,
+     40.7638172
+    ],
+    [
+     -73.9834974,
+     40.7637409
+    ]
+   ],
+   "note": "building=yes · amenity=theatre"
+  },
+  {
+   "id": "c-b266170773",
+   "name": "Unnamed building — doors 61m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9820581,
+     40.7606763
+    ],
+    [
+     -73.9817169,
+     40.761159
+    ]
+   ],
+   "note": "building=commercial"
+  },
+  {
+   "id": "c-b266170782",
+   "name": "Unnamed building — doors 61m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9853287,
+     40.756327
+    ],
+    [
+     -73.9849586,
+     40.7568036
+    ]
+   ],
+   "note": "building=yes · amenity=parking"
+  },
+  {
+   "id": "c-b266887377",
+   "name": "North Building — doors 75m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9644761,
+     40.76834
+    ],
+    [
+     -73.9651918,
+     40.7687432
+    ]
+   ],
+   "note": "building=college"
+  },
+  {
+   "id": "c-b266917001",
+   "name": "Unnamed building — doors 56m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9509248,
+     40.7826529
+    ],
+    [
+     -73.9504293,
+     40.7829952
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b269211267",
+   "name": "West End Secondary School — doors 59m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9880909,
+     40.77235
+    ],
+    [
+     -73.988709,
+     40.7726084
+    ]
+   ],
+   "note": "building=school · amenity=school"
+  },
+  {
+   "id": "c-b269211536",
+   "name": "250 West 64th Street — doors 65m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9883849,
+     40.7741637
+    ],
+    [
+     -73.9877081,
+     40.7744519
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b269211931",
+   "name": "Fiorello H. LaGuardia High School — doors 55m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9851656,
+     40.7741352
+    ],
+    [
+     -73.985478,
+     40.7737024
+    ]
+   ],
+   "note": "building=school · amenity=school"
+  },
+  {
+   "id": "c-b269223978",
+   "name": "Unnamed building — doors 96m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9849929,
+     40.7737179
+    ],
+    [
+     -73.9841952,
+     40.7731058
+    ]
+   ],
+   "note": "building=civic"
+  },
+  {
+   "id": "c-b269290359",
+   "name": "Central Savings Bank Building — doors 66m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9813581,
+     40.7794793
+    ],
+    [
+     -73.9812832,
+     40.780074
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b269297229",
+   "name": "Middle School 44 — doors 56m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9778914,
+     40.7808821
+    ],
+    [
+     -73.9785399,
+     40.7807861
+    ]
+   ],
+   "note": "building=school · amenity=school"
+  },
+  {
+   "id": "c-b271461239",
+   "name": "Unnamed building — doors 79m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9617,
+     40.8052865
+    ],
+    [
+     -73.9613567,
+     40.8046227
+    ]
+   ],
+   "note": "building=hospital"
+  },
+  {
+   "id": "c-b271913377",
+   "name": "Unnamed building — doors 61m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.961458,
+     40.8121035
+    ],
+    [
+     -73.9616584,
+     40.8126302
+    ]
+   ],
+   "note": "building=school"
+  },
+  {
+   "id": "c-b274986257",
+   "name": "Interchurch Center — doors 58m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9640259,
+     40.8109504
+    ],
+    [
+     -73.9634151,
+     40.8106997
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b274995757",
+   "name": "Low Memorial Library — doors 55m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9617452,
+     40.8079881
+    ],
+    [
+     -73.9619231,
+     40.8084597
+    ]
+   ],
+   "note": "building=university"
+  },
+  {
+   "id": "c-b274995760",
+   "name": "Mathematics — doors 46m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9628698,
+     40.8088408
+    ],
+    [
+     -73.9625825,
+     40.8091886
+    ]
+   ],
+   "note": "building=university"
+  },
+  {
+   "id": "c-b277881312",
+   "name": "50 Warren Street — doors 54m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0089845,
+     40.7147324
+    ],
+    [
+     -74.0086213,
+     40.7151349
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b277919050",
+   "name": "Winter Garden Atrium — doors 81m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0156483,
+     40.7132309
+    ],
+    [
+     -74.0148594,
+     40.7128187
+    ]
+   ],
+   "note": "building=retail"
+  },
+  {
+   "id": "c-b277924002",
+   "name": "City Pier A — doors 99m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0184947,
+     40.7043439
+    ],
+    [
+     -74.0173342,
+     40.704485
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b278033587",
+   "name": "4 World Trade Center — doors 89m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0121101,
+     40.7106879
+    ],
+    [
+     -74.0118191,
+     40.7099187
+    ]
+   ],
+   "note": "building=commercial"
+  },
+  {
+   "id": "c-b278033606",
+   "name": "World Trade Center Transportation Hub - Oculus — doors 110m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0109093,
+     40.7112334
+    ],
+    [
+     -74.0119324,
+     40.7118518
+    ]
+   ],
+   "note": "building=train_station"
+  },
+  {
+   "id": "c-b278033628",
+   "name": "Trinity Commons — doors 46m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0132416,
+     40.708485
+    ],
+    [
+     -74.0127058,
+     40.708397
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b278039446",
+   "name": "One Liberty Plaza — doors 78m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.011315,
+     40.7097814
+    ],
+    [
+     -74.0103946,
+     40.7096976
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b278039447",
+   "name": "One Trinity Centre — doors 79m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0112287,
+     40.708523
+    ],
+    [
+     -74.0120524,
+     40.7088701
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b278039448",
+   "name": "United States Realty Building — doors 83m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0118926,
+     40.7091328
+    ],
+    [
+     -74.0110455,
+     40.7087531
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b278039453",
+   "name": "Trinity Church — doors 70m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0118457,
+     40.7078657
+    ],
+    [
+     -74.0124274,
+     40.7083158
+    ]
+   ],
+   "note": "building=church · amenity=place_of_worship"
+  },
+  {
+   "id": "c-b278053478",
+   "name": "Cunard Building — doors 70m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0139874,
+     40.7060668
+    ],
+    [
+     -74.0137688,
+     40.705459
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b278053532",
+   "name": "One Battery Park Plaza — doors 62m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0141351,
+     40.7034303
+    ],
+    [
+     -74.013404,
+     40.7034127
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b278053570",
+   "name": "Cafe Exchange — doors 59m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0127992,
+     40.7066119
+    ],
+    [
+     -74.0134188,
+     40.7068624
+    ]
+   ],
+   "note": "building=commercial · amenity=fast_food"
+  },
+  {
+   "id": "c-b278053602",
+   "name": "29 Broadway — doors 56m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0138813,
+     40.7062552
+    ],
+    [
+     -74.0133179,
+     40.7059969
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b278053605",
+   "name": "45 Broadway Atrium — doors 58m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0135205,
+     40.7067278
+    ],
+    [
+     -74.012946,
+     40.7064384
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b278069587",
+   "name": "70 Pine Street — doors 64m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0079134,
+     40.706816
+    ],
+    [
+     -74.0077169,
+     40.7062561
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b278076371",
+   "name": "The Crest — doors 56m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0087271,
+     40.7053959
+    ],
+    [
+     -74.0088079,
+     40.7058993
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b278076415",
+   "name": "80 Pine Street — doors 46m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0070637,
+     40.7063362
+    ],
+    [
+     -74.0065184,
+     40.7063794
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b278078929",
+   "name": "Unnamed building — doors 47m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0056705,
+     40.7090748
+    ],
+    [
+     -74.0060213,
+     40.708748
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b278087822",
+   "name": "Royal Insurance Building — doors 78m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0061951,
+     40.7096944
+    ],
+    [
+     -74.0053986,
+     40.7093296
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b278105948",
+   "name": "Daniel Patrick Moynihan United States Courthouse — doors 78m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0012128,
+     40.7137478
+    ],
+    [
+     -74.0004623,
+     40.7141528
+    ]
+   ],
+   "note": "building=government · amenity=courthouse"
+  },
+  {
+   "id": "c-b278353383",
+   "name": "West Midtown Ferry Terminal — doors 77m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0030566,
+     40.7605805
+    ],
+    [
+     -74.0037215,
+     40.7601085
+    ]
+   ],
+   "note": "building=transportation"
+  },
+  {
+   "id": "c-b293052032",
+   "name": "Equitable Building — doors 77m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0109214,
+     40.7084877
+    ],
+    [
+     -74.0104387,
+     40.7079041
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b303603808",
+   "name": "10 Hudson Yards — doors 82m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0018529,
+     40.7529724
+    ],
+    [
+     -74.0011291,
+     40.7524825
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b376581092",
+   "name": "55 Hudson Yards — doors 65m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0013063,
+     40.755278
+    ],
+    [
+     -74.0020718,
+     40.7553648
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b379585544",
+   "name": "Unnamed building — doors 75m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9689395,
+     40.7503518
+    ],
+    [
+     -73.9697374,
+     40.7506515
+    ]
+   ],
+   "note": "building=roof"
+  },
+  {
+   "id": "c-b388436810",
+   "name": "American Museum of Natural History — doors 192m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9746591,
+     40.7805375
+    ],
+    [
+     -73.9730655,
+     40.7817747
+    ]
+   ],
+   "note": "building=museum"
+  },
+  {
+   "id": "c-b398440363",
+   "name": "Hudson Yards — doors 157m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0008313,
+     40.7526625
+    ],
+    [
+     -74.0013204,
+     40.7540283
+    ]
+   ],
+   "note": "building=retail · shop=mall"
+  },
+  {
+   "id": "c-b413056165",
+   "name": "Two Manhattan West — doors 50m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9977422,
+     40.7521245
+    ],
+    [
+     -73.9982257,
+     40.7518654
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b538082196",
+   "name": "Battery Parking Garage — doors 135m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0154108,
+     40.7066402
+    ],
+    [
+     -74.0140296,
+     40.7072561
+    ]
+   ],
+   "note": "building=yes · amenity=parking"
+  },
+  {
+   "id": "c-b575213948",
+   "name": "Tweed Courthouse — doors 78m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0059334,
+     40.7135847
+    ],
+    [
+     -74.0051442,
+     40.71322
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b636861359",
+   "name": "One Manhattan West — doors 63m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9976076,
+     40.7524678
+    ],
+    [
+     -73.9978042,
+     40.7530126
+    ]
+   ],
+   "note": "building=office"
+  },
+  {
+   "id": "c-b681503639",
+   "name": "The Shed — doors 88m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.00294,
+     40.7536176
+    ],
+    [
+     -74.0023135,
+     40.7529845
+    ]
+   ],
+   "note": "building=yes · amenity=arts_centre"
+  },
+  {
+   "id": "c-b728210792",
+   "name": "Mannie L. Wilson Towers — doors 52m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9537177,
+     40.8096314
+    ],
+    [
+     -73.953626,
+     40.8100902
+    ]
+   ],
+   "note": "building=hospital"
+  },
+  {
+   "id": "c-b793889288",
+   "name": "250 Vesey Street — doors 57m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.015272,
+     40.7140568
+    ],
+    [
+     -74.0157633,
+     40.7144095
+    ]
+   ],
+   "note": "building=yes"
+  },
+  {
+   "id": "c-b799488173",
+   "name": "NewYork-Presbyterian Lower Manhattan Hospital — doors 85m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -74.0046236,
+     40.7100111
+    ],
+    [
+     -74.0052551,
+     40.7106087
+    ]
+   ],
+   "note": "building=yes · amenity=hospital"
+  },
+  {
+   "id": "c-b1380881625",
+   "name": "Davis Center — doors 48m apart",
+   "src": "osm-entrances",
+   "path": [
+    [
+     -73.9547302,
+     40.7959516
+    ],
+    [
+     -73.954249,
+     40.7961794
+    ]
+   ],
+   "note": "building=yes · amenity=community_centre"
+  }
+ ]
+}

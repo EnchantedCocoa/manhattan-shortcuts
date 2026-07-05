@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUT·THRU — A field guide to Manhattan's seams</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12181f; --ink2:#1b232d; --ink3:#242f3b;
+    --paper:#ede9df; --bone:#e7e2d4; --text:#e9e4d6; --dim:#8b93a0;
+    --brass:#c79a3b;
+    --c-official:#0e7a5f; --c-pops:#2563c9; --c-under:#6d4fc2;
+    --c-lobby:#c7811f; --c-garage:#c0392b;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;font-family:'Archivo',sans-serif;background:var(--ink);color:var(--text)}
+  #map{position:absolute;inset:0;background:#e8e6e0}
+  .leaflet-tile-pane{filter:saturate(.72) brightness(1.02)}
+  .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.7)}
+
+  /* ---------- header blade ---------- */
+  #blade{
+    position:absolute;top:0;left:0;bottom:0;width:340px;z-index:1000;
+    background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%);
+    border-right:3px solid var(--brass);
+    overflow-y:auto;overflow-x:hidden;
+    scrollbar-width:thin;scrollbar-color:var(--ink3) transparent;
+    transition:transform .3s ease;
+  }
+  #blade.hidden{transform:translateX(-100%)}
+  #bladeToggle{
+    position:absolute;top:14px;left:352px;z-index:1001;background:var(--ink);
+    color:var(--brass);border:1px solid var(--ink3);border-radius:6px;
+    width:34px;height:34px;cursor:pointer;font-size:16px;transition:left .3s ease;
+  }
+  #blade.hidden + #bladeToggle{left:12px}
+  .wordmark{padding:22px 22px 6px}
+  .wordmark h1{
+    font-weight:900;font-stretch:110%;font-size:34px;letter-spacing:.02em;
+    color:var(--bone);line-height:.95;
+  }
+  .wordmark h1 em{font-style:normal;color:var(--brass)}
+  .wordmark p{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--dim);
+    margin-top:8px;letter-spacing:.05em;text-transform:uppercase}
+  .divider{height:1px;background:var(--ink3);margin:14px 22px}
+
+  /* ---------- status strip ---------- */
+  #status{padding:0 22px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.7;color:var(--dim)}
+  #status .live{color:var(--bone)}
+  #status .wx{color:var(--brass)}
+  #shelter{
+    display:none;margin:10px 22px 0;padding:9px 12px;border-radius:6px;
+    background:rgba(199,154,59,.12);border:1px solid rgba(199,154,59,.45);
+    font-size:12px;color:var(--bone);line-height:1.45;
+  }
+  #shelter b{color:var(--brass)}
+
+  /* ---------- filters ---------- */
+  .sect{padding:14px 22px 0}
+  .sect h2{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;
+    border:1px solid var(--ink3);background:transparent;color:var(--text);
+    font-family:'Archivo';font-size:12.5px;cursor:pointer;transition:all .15s;
+  }
+  .chip .dot{width:9px;height:9px;border-radius:50%}
+  .chip.off{opacity:.35;filter:grayscale(.7)}
+  .chip:hover{border-color:var(--brass)}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:13px}
+  .switch{position:relative;width:36px;height:20px;background:var(--ink3);border-radius:99px;cursor:pointer;transition:.2s}
+  .switch::after{content:'';position:absolute;top:2.5px;left:3px;width:15px;height:15px;border-radius:50%;background:var(--dim);transition:.2s}
+  .switch.on{background:var(--c-pops)}
+  .switch.on::after{left:18px;background:#fff}
+
+  /* ---------- legend: the line grammar ---------- */
+  .grammar{margin-top:4px}
+  .gram-row{display:flex;align-items:center;gap:12px;margin-bottom:9px;font-size:12.5px;color:var(--text)}
+  .gram-row svg{flex:0 0 54px}
+  .gram-row span b{display:block;font-size:12.5px}
+  .gram-row span i{font-style:normal;font-size:11px;color:var(--dim)}
+
+  /* ---------- shortcut list ---------- */
+  #search{
+    width:100%;margin-top:2px;padding:7px 10px;border-radius:7px;
+    border:1px solid var(--ink3);background:var(--ink2);color:var(--text);
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;outline:none;
+  }
+  #search:focus{border-color:var(--brass)}
+  #search::placeholder{color:var(--dim)}
+  #list{padding:6px 12px 110px}
+  #list .empty{padding:18px 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);line-height:1.6}
+  .card{
+    padding:11px 12px;margin:5px 8px;border-radius:8px;border:1px solid transparent;
+    cursor:pointer;transition:background .12s,border-color .12s;
+  }
+  .card:hover{background:var(--ink2);border-color:var(--ink3)}
+  .card.hov{background:var(--ink2);border-color:var(--ink3)}
+  .card.sel{background:var(--ink2);border-color:var(--brass)}
+  .card.closedNow{opacity:.45}
+  .card h3{font-size:14px;font-weight:600;color:var(--bone);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card h3 .cd{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+  .card p{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--dim);margin-top:3px}
+  .badge{display:inline-block;font-size:9.5px;font-family:'IBM Plex Mono';padding:1px 6px;border-radius:4px;vertical-align:1px}
+  .badge.gk{background:rgba(192,57,43,.18);color:#e08074;border:1px solid rgba(192,57,43,.4)}
+  .badge.open{background:rgba(14,122,95,.18);color:#5bc4a4;border:1px solid rgba(14,122,95,.4)}
+  .badge.shut{background:var(--ink3);color:var(--dim);border:1px solid var(--ink3)}
+
+  /* ---------- hour dial ---------- */
+  #dial{
+    position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;
+    width:min(560px,calc(100% - 40px));background:var(--ink);border:1px solid var(--ink3);
+    border-top:2px solid var(--brass);border-radius:12px;padding:12px 18px 14px;
+    box-shadow:0 10px 34px rgba(0,0,0,.45);
+  }
+  #dial .row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+  #dial .days{display:flex;gap:4px;margin-bottom:9px}
+  .dayb{flex:1;padding:4px 0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;
+    border:1px solid var(--ink3);background:transparent;color:var(--dim);border-radius:5px;cursor:pointer;transition:.12s}
+  .dayb:hover{border-color:var(--brass)}
+  .dayb.on{color:var(--ink);background:var(--brass);border-color:var(--brass);font-weight:600}
+  #dial .lbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700}
+  #dial .time{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--bone)}
+  #dial .time em{font-style:normal;color:var(--brass);font-size:11px;margin-left:8px;cursor:pointer;text-decoration:underline dotted}
+  #hourSlider{width:100%;appearance:none;-webkit-appearance:none;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ink3),var(--brass),var(--ink3));outline:none}
+  #hourSlider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:var(--bone);border:3px solid var(--brass);cursor:pointer}
+  #hourSlider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bone);border:3px solid var(--brass);cursor:pointer}
+  #dial .ticks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono';font-size:9px;color:var(--dim);margin-top:5px}
+
+  /* ---------- detail panel ---------- */
+  #detail{
+    position:absolute;top:14px;right:14px;width:330px;z-index:1002;display:none;
+    background:var(--ink);border:1px solid var(--ink3);border-left:3px solid var(--brass);
+    border-radius:var(--radius);padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.5);
+    max-height:calc(100% - 130px);overflow-y:auto;
+  }
+  #detail .cat{font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  #detail h2{font-size:20px;font-weight:800;color:var(--bone);margin:5px 0 2px;line-height:1.15}
+  #detail .sub{font-size:12px;color:var(--dim);margin-bottom:12px}
+  #detail .meter{height:6px;border-radius:4px;background:var(--ink3);overflow:hidden;margin:5px 0 3px}
+  #detail .meter i{display:block;height:100%;border-radius:4px}
+  .kv{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-bottom:1px dashed var(--ink3)}
+  .kv b{color:var(--dim);font-weight:500}
+  .kv span{font-family:'IBM Plex Mono';font-size:11.5px;text-align:right}
+  #detail .note{font-size:12.5px;line-height:1.55;color:var(--text);margin-top:11px}
+  #detail .warn{margin-top:11px;padding:9px 11px;border-radius:6px;font-size:12px;line-height:1.5;
+    background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.4);color:#e8a49b}
+  .vrow{display:flex;gap:8px;margin-top:14px}
+  .vbtn{flex:1;padding:8px 0;border-radius:7px;border:1px solid var(--ink3);background:var(--ink2);
+    color:var(--text);font-family:'Archivo';font-size:12.5px;cursor:pointer;transition:.15s}
+  .vbtn:hover{border-color:var(--brass)}
+  .vbtn.yes:hover{border-color:var(--c-official);color:#5bc4a4}
+  .vbtn.no:hover{border-color:var(--c-garage);color:#e08074}
+  #closeDetail{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer}
+  .approx{font-family:'IBM Plex Mono';font-size:10px;color:var(--dim);margin-top:12px}
+
+  .leaflet-popup-content-wrapper{background:var(--ink);color:var(--text);border-radius:8px;border:1px solid var(--ink3);
+    font-family:'Archivo';font-size:12px}
+  .leaflet-popup-content{margin:10px 12px}
+  .leaflet-popup-tip{background:var(--ink)}
+
+  /* ---------- locate button ---------- */
+  .locbtn{
+    width:34px;height:34px;border-radius:6px;border:1px solid var(--ink3);
+    background:var(--ink);color:var(--brass);font-size:17px;line-height:1;cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+  .locbtn:hover{border-color:var(--brass)}
+  .locbtn.active{color:#5bc4a4;border-color:#5bc4a4}
+
+  /* ---------- dark basemap ---------- */
+  body.darkmap #map{background:#0d1117}
+  body.darkmap .leaflet-tile-pane{filter:none}
+  body.darkmap .leaflet-control-attribution{background:rgba(18,24,31,.75);color:#8b93a0}
+  body.darkmap .leaflet-control-attribution a{color:#aab3c0}
+
+  /* ---------- mobile layout: body.mobile (auto <760px, or manual toggle) ---------- */
+  body.mobile #blade{
+    top:auto;bottom:0;left:0;right:0;width:100%;height:46%;
+    border-right:none;border-top:3px solid var(--brass);
+  }
+  body.mobile #blade.hidden{transform:translateY(100%)}
+  body.mobile #bladeToggle{left:auto;right:12px;top:12px}
+  body.mobile #blade.hidden + #bladeToggle{left:auto;right:12px}
+  body.mobile #dial{top:12px;bottom:auto;left:12px;transform:none;
+    width:min(460px,calc(100% - 78px));padding:9px 14px 11px}
+  body.mobile #dial .ticks{display:none}
+  body.mobile #dial .lbl{display:none}
+  body.mobile #dial .time{font-size:13px}
+  body.mobile #detail{left:12px;right:12px;width:auto;top:auto;bottom:calc(46% + 12px);max-height:38%}
+  body.mobile .leaflet-bottom{bottom:46%}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of Manhattan pedestrian shortcuts"></div>
+
+<aside id="blade">
+  <div class="wordmark">
+    <h1>CUT<em>·</em>THRU</h1>
+    <p>A field guide to Manhattan's seams</p>
+  </div>
+  <div class="divider"></div>
+  <div id="status">
+    <div class="live" id="clockLine">—</div>
+    <div class="wx" id="wxLine">weather: fetching…</div>
+    <div id="dataLine">shortcuts: loading data/shortcuts.json…</div>
+    <div id="popsLine">POPS registry: fetching NYC Open Data…</div>
+    <div id="candLine">candidates: loading…</div>
+    <div id="nearLine"></div>
+  </div>
+  <div id="shelter"><b>Shelter mode</b> — it's wet out. Indoor and covered routes are emphasized; open-air cuts are dimmed.</div>
+
+  <div class="sect">
+    <h2>Categories</h2>
+    <div class="chips" id="chips"></div>
+    <div class="toggle-row">
+      <span>POPS registry layer <span style="color:var(--dim);font-size:11px">(live · NYC Open Data)</span></span>
+      <div class="switch on" id="popsSwitch" role="switch" aria-checked="true" tabindex="0"></div>
+    </div>
+    <div class="toggle-row">
+      <span>Candidate cuts <span style="color:var(--dim);font-size:11px">(OSM-mined · unverified)</span></span>
+      <div class="switch on" id="candSwitch" role="switch" aria-checked="true" tabindex="0"></div>
+    </div>
+    <div class="toggle-row">
+      <span>Dark basemap <span style="color:var(--dim);font-size:11px">(auto: system theme)</span></span>
+      <div class="switch" id="darkSwitch" role="switch" aria-checked="false" tabindex="0"></div>
+    </div>
+    <div class="toggle-row">
+      <span>Mobile layout <span style="color:var(--dim);font-size:11px">(auto under 760px)</span></span>
+      <div class="switch" id="layoutSwitch" role="switch" aria-checked="false" tabindex="0"></div>
+    </div>
+  </div>
+
+  <div class="sect grammar">
+    <h2>The line grammar</h2>
+    <div class="gram-row">
+      <svg width="54" height="8"><line x1="2" y1="4" x2="52" y2="4" stroke="#e7e2d4" stroke-width="3.5"/></svg>
+      <span><b>Guaranteed</b><i>public right or 24-hour obligation</i></span>
+    </div>
+    <div class="gram-row">
+      <svg width="54" height="8"><line x1="2" y1="4" x2="52" y2="4" stroke="#e7e2d4" stroke-width="3.5" stroke-dasharray="9 6"/></svg>
+      <span><b>Hours-bound</b><i>open on a schedule — check the dial</i></span>
+    </div>
+    <div class="gram-row">
+      <svg width="54" height="8"><line x1="2" y1="4" x2="52" y2="4" stroke="#e7e2d4" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/></svg>
+      <span><b>Discretionary</b><i>depends on who's at the desk</i></span>
+    </div>
+    <div class="gram-row">
+      <svg width="54" height="8"><line x1="2" y1="4" x2="52" y2="4" stroke="#e7e2d4" stroke-width="1.5" opacity=".55"/></svg>
+      <span><b>Unverified</b><i>thin line — no field check yet</i></span>
+    </div>
+    <div class="gram-row">
+      <svg width="54" height="8"><line x1="2" y1="4" x2="52" y2="4" stroke="#a9afb9" stroke-width="3.5" stroke-dasharray="9 6"/></svg>
+      <span><b>Closed</b><i>gray at the dialed day &amp; time</i></span>
+    </div>
+    <div class="gram-row">
+      <svg width="54" height="8"><line x1="2" y1="4" x2="52" y2="4" stroke="#8d95a3" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></svg>
+      <span><b>Candidate</b><i>OSM-mined — walk it to confirm</i></span>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="sect" style="padding-top:0">
+    <h2>Shortcuts <span id="count" style="color:var(--brass)"></span></h2>
+    <input id="search" type="search" placeholder="filter by name, street, note…" aria-label="Filter shortcuts">
+  </div>
+  <div id="list"></div>
+</aside>
+<button id="bladeToggle" aria-label="Toggle panel">‹</button>
+
+<div id="detail">
+  <button id="closeDetail" aria-label="Close">✕</button>
+  <div id="detailBody"></div>
+</div>
+
+<div id="dial">
+  <div class="row">
+    <span class="lbl">Passability at</span>
+    <span class="time"><span id="dialTime">—</span><em id="dialNow">reset to now</em></span>
+  </div>
+  <div class="days" id="dayRow" role="radiogroup" aria-label="Day of week"></div>
+  <input type="range" id="hourSlider" min="0" max="95" step="1" aria-label="Hour of day">
+  <div class="ticks"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11:45p</span></div>
+</div>
+
+<script id="seedFallback" type="application/json">
+{
+  "updated": "2026-07-05",
+  "note": "Hand-compiled seed dataset. Geometry is approximate (±30m) entrance→exit desire lines, path = [lng,lat]. rel = reliability prior 0–1. hours = [open,close] NY-local decimal hours (close >24 wraps past midnight); null = 24h. days: 'all' | 'wk' (Mon–Fri). verified: 'YYYY-MM' or null = unverified.",
+  "shortcuts": [
+    {"id":"s1","name":"6½ Avenue — W 51st → W 53rd","cat":"pops","rel":0.95,"gk":false,"hours":[7,23],"days":"all",
+     "path":[[-73.98105,40.76135],[-73.98045,40.76215],[-73.98005,40.76270]],
+     "cross":"Between Sixth & Seventh Aves","note":"The city-signed mid-block corridor: through-block POPS chained into a de facto avenue, complete with crosswalks and street signs since 2012. Southern segments via 1345 Sixth Ave / 787 Seventh Ave galleria.","verified":"2026-06"},
+    {"id":"s2","name":"6½ Avenue — W 53rd → W 55th","cat":"pops","rel":0.95,"gk":false,"hours":[7,23],"days":"all",
+     "path":[[-73.98005,40.76270],[-73.97950,40.76345],[-73.97900,40.76415]],
+     "cross":"Between Sixth & Seventh Aves","note":"Middle stretch of the corridor, through the CBS/Flanders-block arcades. Outdoor plaza portions run later than indoor arcades.","verified":"2026-06"},
+    {"id":"s3","name":"6½ Avenue — W 55th → W 57th","cat":"pops","rel":0.9,"gk":false,"hours":[8,22],"days":"all",
+     "path":[[-73.97900,40.76415],[-73.97845,40.76490],[-73.97790,40.76560]],
+     "cross":"Between Sixth & Seventh Aves","note":"Northern segments via Metropolitan Tower and Carnegie Hall Tower covered spaces. Ends at W 57th opposite Carnegie Hall.","verified":"2026-05"},
+    {"id":"s4","name":"Rockefeller Concourse — Fifth Ave → 49th & Seventh","cat":"under","rel":0.8,"gk":false,"hours":[7,19],"days":"wk",
+     "path":[[-73.97690,40.75910],[-73.97880,40.75990],[-73.98070,40.76050],[-73.98240,40.76080]],
+     "cross":"Under 630 Fifth → Rockefeller Ctr → 1251 Sixth → 750 Seventh","note":"The famous four-building underground run from opposite St. Patrick's to Times Square's doorstep. Business hours; segments close independently — the 750 Seventh leg is the flakiest.","verified":"2026-04"},
+    {"id":"s5","name":"Grand Central → 48th St (Park Ave underground)","cat":"under","rel":0.85,"gk":false,"hours":[6.5,21.5],"days":"wk",
+     "path":[[-73.97720,40.75270],[-73.97620,40.75410],[-73.97530,40.75530]],
+     "cross":"Via MetLife / 245 & 277 Park corridors","note":"Grand Central North passages let you surface at 45th, 47th or 48th without touching Park Ave. Weekday hours; historically shut weekends — verify before relying on a Saturday.","verified":"2026-06"},
+    {"id":"s6","name":"Grand Central Terminal — 42nd → 45th","cat":"official","rel":1,"gk":false,"hours":[5.25,26],"days":"all",
+     "path":[[-73.97710,40.75190],[-73.97650,40.75290]],
+     "cross":"Main concourse + Lexington Passage","note":"The original cathedral of cut-throughs. Open 5:15am–2am daily; no fare required for the concourse level.","verified":"2026-06"},
+    {"id":"s7","name":"Citigroup Center atrium — E 53rd → E 54th","cat":"pops","rel":0.9,"gk":false,"hours":[7,23],"days":"all",
+     "path":[[-73.97030,40.75840],[-73.96980,40.75900]],
+     "cross":"Lexington / Third Ave block","note":"Covered pedestrian space under the stilts at 601 Lexington. Bonus: connects to the 51st St subway mezzanine.","verified":"2026-05"},
+    {"id":"s8","name":"550 Madison garden — E 55th → E 56th","cat":"pops","rel":0.9,"gk":false,"hours":[8,20],"days":"all",
+     "path":[[-73.97370,40.76135],[-73.97320,40.76195]],
+     "cross":"Madison / Fifth block","note":"The redesigned garden behind the former AT&T/Sony building — one of the pleasantest cuts in Midtown. Gates lock on schedule.","verified":"2026-06"},
+    {"id":"s9","name":"Park Avenue Plaza — E 52nd → E 53rd","cat":"pops","rel":0.9,"gk":false,"hours":[8,22],"days":"all",
+     "path":[[-73.97300,40.75845],[-73.97250,40.75905]],
+     "cross":"Park / Madison block, behind the Racquet Club","note":"Classic bonused through-block atrium with a waterfall wall. Legally obligated hours posted at both doors.","verified":"2026-05"},
+    {"id":"s10","name":"Olympic Tower arcade — E 51st → E 52nd","cat":"pops","rel":0.85,"gk":false,"hours":[7,23],"days":"all",
+     "path":[[-73.97600,40.75830],[-73.97550,40.75890]],
+     "cross":"Fifth / Madison block","note":"Through-block arcade beside St. Patrick's. Occasionally hosts events that pinch the passage.","verified":"2026-03"},
+    {"id":"s11","name":"590 Madison atrium — E 56th → E 57th","cat":"pops","rel":0.85,"gk":false,"hours":[8,22],"days":"all",
+     "path":[[-73.97290,40.76240],[-73.97240,40.76300]],
+     "cross":"Madison / Fifth block (IBM bamboo atrium)","note":"Glass atrium with bamboo grove. A door links toward the Trump Tower atrium and Fifth Ave — that leg is security-gated and unreliable; treat as separate.","verified":"2026-05"},
+    {"id":"s12","name":"Shubert Alley — W 44th → W 45th","cat":"official","rel":0.95,"gk":false,"hours":null,"days":"all",
+     "path":[[-73.98790,40.75790],[-73.98745,40.75850]],
+     "cross":"West of Broadway, Theater District","note":"Private alley, publicly walked for a century. Effectively always open; occasional theater-load-in squeezes.","verified":"2026-06"},
+    {"id":"s13","name":"Rockefeller Plaza (street) — W 48th → W 51st","cat":"official","rel":1,"gk":false,"hours":null,"days":"all",
+     "path":[[-73.97850,40.75830],[-73.97760,40.75950]],
+     "cross":"Mid-block between Fifth & Sixth","note":"A whole private street the grid forgot. Closed one day a year to preserve private title; otherwise yours.","verified":"2026-06"},
+    {"id":"s14","name":"Marriott Marquis lobby — W 45th → W 46th","cat":"lobby","rel":0.6,"gk":true,"hours":[6,24],"days":"all",
+     "path":[[-73.98650,40.75855],[-73.98600,40.75915]],
+     "cross":"Broadway / Eighth block","note":"Hotel block-through via the elevator banks at street level. Works when busy; late-night security may redirect non-guests.","verified":"2026-02"},
+    {"id":"s15","name":"Thompson Central Park lobby — W 56th → W 57th","cat":"lobby","rel":0.55,"gk":true,"hours":[7,23],"days":"all",
+     "path":[[-73.97960,40.76425],[-73.97910,40.76490]],
+     "cross":"Sixth / Seventh block (ex-Parker Meridien)","note":"The legendary Parker Meridien cut survives the rebrand — usually. Confidence drops when the burger-joint line clogs the corridor or a new desk shift decides otherwise.","verified":"2026-01"},
+    {"id":"s16","name":"Lotte Palace courtyard — E 50th → E 51st","cat":"lobby","rel":0.8,"gk":false,"hours":[7,23],"days":"all",
+     "path":[[-73.97530,40.75760],[-73.97480,40.75825]],
+     "cross":"Madison Ave, Villard Houses courtyard","note":"Hotel courtyard between the Villard Houses wings; a genteel dogleg off Madison. Courtyard gates keep hotel hours.","verified":"2026-04"},
+    {"id":"s17","name":"MoMA lobby — W 53rd → W 54th","cat":"lobby","rel":0.5,"gk":true,"hours":[10.5,17.5],"days":"all",
+     "path":[[-73.97760,40.76135],[-73.97710,40.76195]],
+     "cross":"Fifth / Sixth block","note":"The museum lobby spans the block and is free to enter — but bag check, crowds, and door staff make it a coin flip as a pure shortcut.","verified":"2026-03"},
+    {"id":"s18","name":"Ford Foundation atrium — E 42nd → E 43rd","cat":"official","rel":0.8,"gk":false,"hours":[9,17],"days":"wk",
+     "path":[[-73.97120,40.74975],[-73.97070,40.75040]],
+     "cross":"Near Tudor City / Second Ave","note":"A subtropical garden atrium, publicly accessible weekdays. More of a beautiful detour than a time-saver — but it counts.","verified":"2026-05"},
+    {"id":"s19","name":"Moynihan Train Hall — W 31st → W 33rd","cat":"official","rel":1,"gk":false,"hours":[5,25],"days":"all",
+     "path":[[-73.99560,40.75000],[-73.99480,40.75110]],
+     "cross":"Eighth / Ninth block","note":"The Farley Building block-through. 5am–1am daily, grand skylight included.","verified":"2026-06"},
+    {"id":"s20","name":"WTC West Concourse — Oculus → Brookfield Place","cat":"under","rel":0.95,"gk":false,"hours":[6,23],"days":"all",
+     "path":[[-74.01120,40.71135],[-74.01330,40.71230],[-74.01510,40.71300]],
+     "cross":"Under West St to the Winter Garden & waterfront","note":"Church Street to the Hudson without surfacing: Oculus → West Concourse → Brookfield Winter Garden. The east–west spine of Lower Manhattan's indoor network.","verified":"2026-06"},
+    {"id":"s21","name":"Crystal Pavilion arcade — E 49th → E 50th","cat":"pops","rel":0.8,"gk":false,"hours":[8,22],"days":"all",
+     "path":[[-73.96940,40.75500],[-73.96890,40.75560]],
+     "cross":"Third Ave (805 Third Ave)","note":"Mirrored galleria through-block with food court remnants. Quiet, reliable, forgotten.","verified":"2026-02"},
+    {"id":"s22","name":"Helmsley Building arcades — E 45th → E 46th","cat":"official","rel":0.85,"gk":false,"hours":[7,22],"days":"wk",
+     "path":[[-73.97540,40.75370],[-73.97490,40.75435]],
+     "cross":"230 Park Ave, straddling the avenue itself","note":"Pedestrian arcades punched through the building Park Avenue drives through. Building hours; the ramps carry cars, the arcades carry you.","verified":"2026-04"},
+    {"id":"s23","name":"Hippodrome garage cut — W 43rd → W 44th","cat":"garage","rel":0.4,"gk":true,"hours":[7,20],"days":"wk",
+     "path":[[-73.98290,40.75530],[-73.98240,40.75590]],
+     "cross":"Sixth Ave (1120 Sixth)","note":"Community-reported: the parking level connects both streets when the attendant doesn't mind. UNVERIFIED — walk it, tap a report, and this line earns its place or gets cut.","verified":null},
+    {"id":"s24","name":"Waldorf Astoria lobby — E 49th → E 50th","cat":"lobby","rel":0.5,"gk":true,"hours":[7,23],"days":"all",
+     "path":[[-73.97390,40.75620],[-73.97340,40.75680]],
+     "cross":"Park / Lexington block","note":"The historic Park-to-Lex lobby walk, newly reopened post-renovation. Pre-renovation this was a guaranteed classic; current door policy still being mapped by users.","verified":null},
+    {"id":"s25","name":"Chelsea Market concourse — Ninth Ave → Tenth Ave","cat":"lobby","rel":0.9,"gk":false,"hours":[8,22],"days":"all",
+     "path":[[-74.00460,40.74230],[-74.00615,40.74295]],
+     "cross":"W 15th / W 16th block","note":"A full avenue-to-avenue indoor block-through the length of the old Nabisco factory. Crowded at lunch, but it never turns anyone away during market hours.","verified":"2026-06"},
+    {"id":"s26","name":"Macy's Herald Square — W 34th → W 35th","cat":"lobby","rel":0.85,"gk":false,"hours":[10,22],"days":"all",
+     "path":[[-73.98840,40.75045],[-73.98895,40.75115]],
+     "cross":"Broadway / Seventh block","note":"The department-store block-through, in continuous public use since 1902. Store hours only; expect perfume-counter congestion, not gatekeeping.","verified":"2026-05"},
+    {"id":"s27","name":"Dey Street passage — Fulton Center → Oculus","cat":"under","rel":0.9,"gk":false,"hours":[5,25],"days":"all",
+     "path":[[-74.00920,40.71060],[-74.01100,40.71130]],
+     "cross":"Under Dey St, Broadway → Church St","note":"Fare-free underpass linking Fulton Center to the Oculus — chains directly into the WTC West Concourse for a Broadway-to-Hudson indoor run.","verified":"2026-03"},
+    {"id":"s28","name":"Penn Station corridors — Seventh Ave → Eighth Ave","cat":"under","rel":0.95,"gk":false,"hours":[5,25],"days":"all",
+     "path":[[-73.99135,40.75030],[-73.99320,40.75110]],
+     "cross":"Under W 32nd / W 33rd","note":"The LIRR concourse crosses the full block outside fare control; continues into Moynihan for a two-avenue indoor traverse. Overnight closure roughly 1–5am.","verified":"2026-06"},
+    {"id":"s29","name":"One Beacon Court arcade — E 58th → E 59th","cat":"pops","rel":0.8,"gk":false,"hours":[7,22],"days":"all",
+     "path":[[-73.96825,40.76130],[-73.96775,40.76195]],
+     "cross":"Lexington / Third block (Bloomberg Tower)","note":"Elliptical through-block courtyard at the Bloomberg building. Posted POPS hours; gates on both street walls.","verified":null},
+    {"id":"s30","name":"237 Park Ave atrium — E 45th → E 46th","cat":"pops","rel":0.75,"gk":false,"hours":[7,20],"days":"wk",
+     "path":[[-73.97430,40.75415],[-73.97380,40.75480]],
+     "cross":"Park / Lexington block","note":"Renovated glass atrium one block east of the Helmsley arcades — the two chain into a Park-and-Lex dogleg. Office-building hours in practice.","verified":null},
+    {"id":"s31","name":"Worldwide Plaza — W 49th → W 50th","cat":"pops","rel":0.85,"gk":false,"hours":[7,22],"days":"all",
+     "path":[[-73.98825,40.76195],[-73.98875,40.76265]],
+     "cross":"Eighth / Ninth block","note":"Open-air bonused plaza spanning the old Madison Square Garden site. Effectively open dawn to late; open-air, so no shelter value.","verified":null},
+    {"id":"s32","name":"Chrysler Building lobby — Lexington Ave → E 43rd","cat":"lobby","rel":0.6,"gk":true,"hours":[7,18],"days":"wk",
+     "path":[[-73.97545,40.75175],[-73.97590,40.75230]],
+     "cross":"Lexington / Third block","note":"The art-deco lobby cuts the corner from Lexington to 43rd. Security tolerates walkers on weekdays; tourists lingering for the ceiling mural draw more scrutiny than commuters.","verified":null},
+    {"id":"s33","name":"60 Wall Street atrium — Wall St → Pine St","cat":"pops","rel":0.35,"gk":false,"hours":[8,20],"days":"wk",
+     "path":[[-74.00855,40.70620],[-74.00880,40.70685]],
+     "cross":"William / Pearl block, FiDi","note":"The famous palm-column public atrium, long the living room of FiDi. Building renovation shut it for years; reopening status unclear — field reports needed before trusting this line.","verified":null},
+    {"id":"s34","name":"875 Third Ave arcade — E 52nd → E 53rd","cat":"pops","rel":0.8,"gk":false,"hours":[8,20],"days":"wk",
+     "path":[[-73.96790,40.75705],[-73.96740,40.75765]],
+     "cross":"Third Ave, west side","note":"Hexagonal-tower galleria with a lower-level food court and a direct connection toward the 53rd St E/M station. Sibling of the Crystal Pavilion three blocks south.","verified":null},
+    {"id":"s35","name":"David Rubenstein Atrium — Broadway → Columbus","cat":"pops","rel":0.75,"gk":false,"hours":[8,20],"days":"all",
+     "path":[[-73.98235,40.77100],[-73.98330,40.77140]],
+     "cross":"W 62nd / W 63rd block, Lincoln Square","note":"Lincoln Center's street-level POPS with green walls and a fountain — cuts the Broadway/Columbus wedge. Closes for ticketed events some evenings.","verified":null},
+    {"id":"s36","name":"Food Emporium (Manhattan Plaza) — W 42nd → W 43rd","cat":"lobby","rel":0.6,"gk":false,"hours":[7,23],"days":"all",
+     "path":[[-73.99530,40.75955],[-73.99480,40.76020]],
+     "cross":"Ninth / Tenth block (452 W 43rd)","note":"Community-reported: the supermarket under Manhattan Plaza has doors on both 42nd and 43rd — locals walk straight through the aisles. Store hours; UNVERIFIED as a formal cut.","verified":null}
+  ]
+}
+</script>
+
+<script>
+const CATS = {
+  official:{label:'Official passage', color:'#0e7a5f', dark:'#2ec89a'},
+  pops:    {label:'POPS through-block', color:'#2563c9', dark:'#6aa0f7'},
+  under:   {label:'Underground concourse', color:'#6d4fc2', dark:'#a98ff5'},
+  lobby:   {label:'Pass-through lobby', color:'#c7811f', dark:'#eaa63e'},
+  garage:  {label:'Garage / service cut', color:'#c0392b', dark:'#f07a68'}
+};
+// dark basemap needs brighter line colors + a dark halo
+let darkNow = false;
+const catColor  = k => darkNow ? CATS[k].dark : CATS[k].color;
+const haloColor = () => darkNow ? '#10151c' : '#ffffff';
+const closedColor = () => darkNow ? '#5f6875' : '#a9afb9';
+
+let SEEDS = [];   // populated from data/shortcuts.json (Phase 1: data layer extracted)
+
+/* ---------- state ---------- */
+const state = {
+  activeCats: new Set(Object.keys(CATS)),
+  popsOn: true,
+  candOn: true,
+  hour: null,            // null = live clock
+  day: null,             // null = today; else 'Mon'…'Sun'
+  raining: false,
+  selected: null,
+  query: '',
+  verifies: {}           // field reports; persisted to localStorage until Phase 2's API
+};
+
+/* ---------- field reports: localStorage until the Phase 2 API exists ---------- */
+const REPORTS_KEY = 'cutthru.reports.v1';
+function loadReports(){
+  try { state.verifies = JSON.parse(localStorage.getItem(REPORTS_KEY)) || {}; }
+  catch(e){ state.verifies = {}; }
+}
+function saveReports(){
+  try { localStorage.setItem(REPORTS_KEY, JSON.stringify(state.verifies)); } catch(e){}
+}
+// asymmetric confidence: a denial costs ~3x a success
+const adjustedRel = s => {
+  const v = state.verifies[s.id];
+  if(!v) return s.rel;
+  return Math.max(.05, Math.min(1, s.rel + .02*v.y - .06*v.n));
+};
+
+const nowNY = () => new Date().toLocaleString('en-US',{timeZone:'America/New_York',hour12:false,
+    weekday:'short',hour:'2-digit',minute:'2-digit'});
+const nyHourAndDay = () => {
+  const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hour12:false,weekday:'short'}).formatToParts(new Date());
+  const get = t => { const p = parts.find(p=>p.type===t); return p?p.value:''; };
+  return {h: (+get('hour'))%24 + (+get('minute'))/60, day:get('weekday')};
+};
+function effHour(){
+  const live = nyHourAndDay();
+  return {h: state.hour!==null ? state.hour : live.h,
+          day: state.day !== null ? state.day : live.day};
+}
+function isOpen(sc){
+  const eh = effHour();
+  if(sc.days==='wk' && (eh.day==='Sat'||eh.day==='Sun')) return false;
+  if(sc.hours===null) return true;
+  const o=sc.hours[0], c=sc.hours[1];
+  return c>24 ? (eh.h>=o || eh.h<=c-24) : (eh.h>=o && eh.h<c);
+}
+const fmtH = h => {
+  h=((h%24)+24)%24;
+  const hh=Math.floor(h), mm=Math.round((h-hh)*60);
+  const ap=hh>=12?'PM':'AM'; const h12=hh%12===0?12:hh%12;
+  return h12+':'+String(mm).padStart(2,'0')+' '+ap;
+};
+const hoursLabel = sc => sc.hours===null ? '24 hours' :
+  fmtH(sc.hours[0])+'–'+fmtH(sc.hours[1])+(sc.days==='wk'?' · Mon–Fri':'');
+const grammarDash = sc => { const r=adjustedRel(sc);
+  return (sc.gk||r<0.65) ? '1 10' : (sc.hours===null&&r>=0.95 ? null : '10 8'); };
+const isIndoor = sc => ['under','lobby','pops'].includes(sc.cat);
+
+/* ---------- map (Leaflet: no WebGL, no workers — runs anywhere) ---------- */
+let map, shortcutLayer, popsLayer, candLayer;
+function initMap(){
+  if(typeof L==='undefined'){
+    document.getElementById('map').innerHTML='<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#8b93a0;font-size:14px;text-align:center;padding:20px">Map library failed to load.<br>Check your network connection and reload.</div>';
+    return false;
+  }
+  // zoom 16: a one-block passage spans ~130px, enough for the dash grammar to read
+  map = L.map('map',{zoomControl:false,attributionControl:true,zoomSnap:.5}).setView([40.7570,-73.9765],16);
+  L.control.zoom({position:'bottomright'}).addTo(map);
+  const tile = style => L.tileLayer('https://basemaps.cartocdn.com/'+style+'/{z}/{x}/{y}@2x.png',
+    {maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO'});
+  const labels = style => L.tileLayer('https://basemaps.cartocdn.com/'+style+'/{z}/{x}/{y}@2x.png',
+    {maxZoom:19, opacity:.85, pane:'shadowPane'});
+  baseTiles = {
+    light:[tile('light_nolabels'), labels('light_only_labels')],
+    dark: [tile('dark_nolabels'),  labels('dark_only_labels')]
+  };
+  popsLayer = L.layerGroup().addTo(map);
+  candLayer = L.layerGroup().addTo(map);      // above registry dots, below seed lines
+  shortcutLayer = L.layerGroup().addTo(map);
+  // zoom-adaptive rendering: line weights scale, aux layers hide when zoomed out
+  map.on('zoomend',()=>{ refreshMap(); syncAuxLayers(); });
+  const LocBtn=L.Control.extend({onAdd:function(){
+    const b=L.DomUtil.create('button','locbtn'); b.innerHTML='◎'; b.title='Cuts near me';
+    L.DomEvent.disableClickPropagation(b);
+    b.onclick=locateMe; return b;
+  }});
+  new LocBtn({position:'bottomright'}).addTo(map);
+  applyTheme(initialDark());
+  return true;
+}
+let baseTiles=null;
+
+/* ---------- dark basemap ---------- */
+const THEME_KEY='cutthru.darkmap';
+function initialDark(){
+  const s=localStorage.getItem(THEME_KEY);
+  if(s==='1') return true;
+  if(s==='0') return false;
+  return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function applyTheme(dark){
+  darkNow=dark;
+  document.body.classList.toggle('darkmap',dark);
+  const sw=document.getElementById('darkSwitch');
+  sw.classList.toggle('on',dark); sw.setAttribute('aria-checked',dark);
+  if(map&&baseTiles){
+    baseTiles[dark?'light':'dark'].forEach(t=>map.removeLayer(t));
+    baseTiles[dark?'dark':'light'].forEach(t=>t.addTo(map));
+  }
+  refreshMap();
+  if(typeof CANDS!=='undefined') renderCandidates();
+}
+
+/* ---------- aux layer visibility: user switch AND zoom gate ---------- */
+function syncAuxLayers(){
+  if(!map) return;
+  const zoomOK = map.getZoom()>=15;
+  const set=(layer,want)=>{
+    if(want && !map.hasLayer(layer)) layer.addTo(map);
+    if(!want && map.hasLayer(layer)) map.removeLayer(layer);
+  };
+  set(popsLayer, state.popsOn && zoomOK);
+  set(candLayer, state.candOn && zoomOK);
+}
+
+/* ---------- hover & selection linking (list ↔ map) ---------- */
+let seedLayers={}, cardEls={}, hoverId=null;
+function styleSeed(id){
+  const o=seedLayers[id];
+  const active = id===state.selected || id===hoverId;
+  if(o){
+    if(o.halo) o.halo.setStyle({color:active?'#c79a3b':o.haloC, opacity:active?.95:.9, weight:active?o.w+7:o.w+5});
+    if(o.line) o.line.setStyle({weight:active?o.w*1.6:o.w});
+    if(o.dot)  o.dot.setRadius(active?o.r+2.5:o.r);
+  }
+  const el=cardEls[id];
+  if(el){
+    el.classList.toggle('sel', id===state.selected);
+    el.classList.toggle('hov', id===hoverId && id!==state.selected);
+  }
+}
+function setHover(id){
+  const prev=hoverId; hoverId=id;
+  if(prev) styleSeed(prev);
+  if(id) styleSeed(id);
+}
+function setSelected(id){
+  const prev=state.selected; state.selected=id;
+  if(prev) styleSeed(prev);
+  if(id) styleSeed(id);
+}
+
+function refreshMap(){
+  if(!map){ renderList(); return; }   // no map (lib offline) — the list still works
+  shortcutLayer.clearLayers(); seedLayers={};
+  // zoom-adaptive: weights scale with zoom; below z15 only entrance dots remain
+  const z=map.getZoom();
+  const zf=Math.max(.55, Math.min(1.2, (z-13)/3));
+  const showLines = z>=15;
+  SEEDS.filter(s=>state.activeCats.has(s.cat)).forEach(s=>{
+    const latlngs = s.path.map(p=>[p[1],p[0]]);
+    const open = isOpen(s);
+    // closed = gray (keeps its dash grammar); open = category color — the dial visibly reshuffles the map
+    const color = open ? catColor(s.cat) : closedColor();
+    let op = open ? 1 : 0.8;
+    if(state.raining && !isIndoor(s) && s.cat!=='under') op *= .4;
+    // unverified lines never carry the same visual weight as verified ones
+    const vw = (s.verified ? 6 : 3.5)*zf;
+    if(!s.verified) op *= .85;
+    let halo=null, line=null;
+    if(showLines){
+      halo = L.polyline(latlngs,{color:haloColor(),weight:vw+5,opacity:.9,lineCap:'round',interactive:false}).addTo(shortcutLayer);
+      line = L.polyline(latlngs,{
+        color:color, weight:vw, opacity:op,
+        dashArray:grammarDash(s), lineCap:(s.gk||adjustedRel(s)<0.65)?'round':'butt'
+      }).addTo(shortcutLayer);
+      line.on('click',()=>selectShortcut(s.id));
+      line.on('mouseover',()=>setHover(s.id));
+      line.on('mouseout',()=>setHover(null));
+      line.bindTooltip(s.name,{sticky:true,opacity:.95});
+    }
+    // midpoint entrance dot: category-colored, findable at any zoom
+    const mid = s.path[Math.floor(s.path.length/2)];
+    const r = (s.verified?6:4.5)*(showLines?1:1.25);
+    const dot = L.circleMarker([mid[1],mid[0]],{
+      radius:r, color:darkNow?'#0d1117':'#ffffff', weight:2,
+      fillColor:catColor(s.cat), fillOpacity:open?.95:.35, opacity:.95
+    }).addTo(shortcutLayer);
+    dot.on('click',()=>selectShortcut(s.id));
+    dot.on('mouseover',()=>setHover(s.id));
+    dot.on('mouseout',()=>setHover(null));
+    dot.bindTooltip(s.name,{sticky:true,opacity:.95});
+    seedLayers[s.id]={halo,line,dot,w:vw,r,haloC:haloColor()};
+    if(s.id===state.selected) styleSeed(s.id);
+  });
+  renderList();
+}
+
+/* ---------- shortcut data ----------
+   1) data/shortcuts.json (canonical, fresh)
+   2) #seedFallback inline copy (works over file:// — validate.mjs keeps it in sync)
+   3) loud on-map failure banner                                        */
+function applyShortcutDoc(doc, srcLabel){
+  SEEDS = doc.shortcuts||[];
+  const unv = SEEDS.filter(s=>!s.verified).length;
+  document.getElementById('dataLine').innerHTML=
+    'shortcuts: <span class="live">'+SEEDS.length+' loaded</span> · '+
+    (SEEDS.length-unv)+' verified / '+unv+' unverified · <span style="color:var(--dim)">'+srcLabel+'</span>';
+}
+function fetchShortcuts(){
+  return fetch('data/shortcuts.json')
+    .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(doc=>applyShortcutDoc(doc,'snapshot '+(doc.updated||'?')))
+    .catch(()=>{
+      try{
+        const doc=JSON.parse(document.getElementById('seedFallback').textContent);
+        applyShortcutDoc(doc,'embedded copy '+(doc.updated||'')+' (file:// mode)');
+      }catch(e){
+        dataOffline = true;
+        document.getElementById('dataLine').textContent='shortcuts: NO DATA — see banner';
+        showDataBanner('Shortcut data failed to load. Serve this folder (node scripts/serve.mjs, then open http://localhost:8000) or hard-refresh (Cmd/Ctrl+Shift+R) to clear a stale cached page.');
+      }
+    })
+    .finally(()=>{ refreshMap(); });
+}
+let dataOffline = false;
+function showDataBanner(msg){
+  let b=document.getElementById('dataBanner');
+  if(!b){
+    b=document.createElement('div'); b.id='dataBanner';
+    b.style.cssText='position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:1100;'+
+      'max-width:min(520px,90%);background:#c0392b;color:#fff;padding:12px 18px;border-radius:8px;'+
+      'font:13px/1.5 Archivo,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)';
+    document.body.appendChild(b);
+  }
+  b.textContent=msg;
+}
+
+/* ---------- candidates: OSM-mined, gray until a human verifies ----------
+   Field verdicts (confirm/dismiss) persist to localStorage like reports;
+   confirmed candidates turn brass and can be exported for seed curation. */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let CANDS = [];
+const CAND_KEY = 'cutthru.candidates.v1';
+let candVerdicts = {};
+try { candVerdicts = JSON.parse(localStorage.getItem(CAND_KEY)) || {}; } catch(e){}
+const saveCandVerdicts = () => { try { localStorage.setItem(CAND_KEY, JSON.stringify(candVerdicts)); } catch(e){} };
+
+const BTN = 'flex:1;padding:6px 4px;border-radius:6px;border:1px solid #38414d;background:#1b232d;color:#e9e4d6;font-size:11.5px;cursor:pointer';
+function candPopup(c){
+  const v = candVerdicts[c.id];
+  let verdictRow;
+  if(v==='y'){
+    verdictRow='<div style="margin-top:8px;color:#5bc4a4;font-size:11.5px"><b>✓ Confirmed by you</b> — pending curation into the seed list</div>'+
+      '<button style="'+BTN+';margin-top:6px;width:100%" onclick="candVerdict(\''+c.id+'\',null)">undo</button>';
+  } else {
+    verdictRow='<div style="display:flex;gap:6px;margin-top:9px">'+
+      '<button style="'+BTN+'" onclick="candVerdict(\''+c.id+'\',\'y\')">✓ cuts through</button>'+
+      '<button style="'+BTN+'" onclick="candVerdict(\''+c.id+'\',\'n\')">✗ not a cut</button></div>';
+  }
+  return '<b>'+esc(c.name)+'</b><br>'+
+    '<span style="color:#8b93a0">CANDIDATE · '+(c.src==='osm-entrances'?'building with doors on two sides':'mapped corridor/passage')+'</span><br>'+
+    '<span style="color:#8b93a0;font-size:10.5px">'+esc(c.note)+' · OpenStreetMap</span>'+
+    verdictRow;
+}
+function renderCandidates(){
+  if(!candLayer) return;
+  candLayer.clearLayers();
+  CANDS.forEach(c=>{
+    const v=candVerdicts[c.id];
+    if(v==='n') return;                       // dismissed — off the map (reset link restores)
+    const conf = v==='y';
+    const latlngs=c.path.map(p=>[p[1],p[0]]);
+    const style = conf
+      ? {color:'#c79a3b',weight:3.5,opacity:.95,dashArray:'6 5',lineCap:'round'}
+      : {color:'#8d95a3',weight:2,opacity:.7,dashArray:'2 5',lineCap:'round'};
+    L.polyline(latlngs,style)
+      .bindPopup(()=>candPopup(c)).bindTooltip(esc(c.name),{sticky:true,opacity:.95}).addTo(candLayer);
+    const m=c.path[Math.floor(c.path.length/2)];
+    L.circleMarker([m[1],m[0]],{radius:conf?4.5:2.5,color:conf?'#c79a3b':'#8d95a3',weight:1,
+      opacity:conf?.95:.7,fillColor:conf?'#c79a3b':'#8d95a3',fillOpacity:conf?.85:.35})
+      .bindPopup(()=>candPopup(c)).addTo(candLayer);
+  });
+  candStatusLine();
+}
+function candStatusLine(){
+  const vs=Object.values(candVerdicts);
+  const y=vs.filter(v=>v==='y').length, n=vs.filter(v=>v==='n').length;
+  document.getElementById('candLine').innerHTML=
+    'candidates: <span class="live">'+CANDS.length+' mined</span>'+
+    ' · <span style="color:#5bc4a4">'+y+' ✓</span> / <span style="color:var(--dim)">'+n+' ✗</span>'+
+    (y?' · <a id="candExport" style="color:var(--brass);cursor:pointer;text-decoration:underline dotted">export</a>':'')+
+    ((y||n)?' · <a id="candReset" style="color:var(--dim);cursor:pointer;text-decoration:underline dotted">reset</a>':'');
+  const ex=document.getElementById('candExport');
+  if(ex) ex.onclick=()=>{
+    const rows=CANDS.filter(c=>candVerdicts[c.id]==='y');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,1)],{type:'application/json'}));
+    a.download='confirmed-candidates.json'; a.click();
+  };
+  const rs=document.getElementById('candReset');
+  if(rs) rs.onclick=()=>{ candVerdicts={}; saveCandVerdicts(); renderCandidates(); };
+}
+window.candVerdict=function(id,v){
+  if(v===null) delete candVerdicts[id]; else candVerdicts[id]=v;
+  saveCandVerdicts();
+  if(map) map.closePopup();
+  renderCandidates();
+};
+function fetchCandidates(){
+  fetch('data/candidates.json')
+    .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(doc=>{ CANDS=doc.candidates||[]; renderCandidates(); })
+    .catch(()=>{ document.getElementById('candLine').textContent='candidates: no snapshot — run node scripts/fetch_candidates.mjs (or serve the folder)'; });
+}
+
+/* ---------- POPS: local snapshot first, live Socrata as fallback ---------- */
+function fetchPOPS(){
+  const line = document.getElementById('popsLine');
+  const render = rows => {
+      let thru=0, n=0;
+      rows.forEach(d=>{
+        if(!d.latitude||!d.longitude) return;
+        n++;
+        // arcade/through-block types can actually be cut-throughs — tint those; plain plazas stay gray
+        const isThru=/arcade|through|covered|galleria/i.test(d.public_space_type||'');
+        if(isThru) thru++;
+        const m=L.circleMarker([+d.latitude,+d.longitude],{
+          radius:isThru?3.5:2.5, color:isThru?'#4a6fae':'#8a93a3', weight:1,
+          opacity:isThru?.7:.4, fillColor:isThru?'#4a6fae':'#8a93a3', fillOpacity:isThru?.35:.12});
+        m.bindPopup('<b>'+(d.building_name||d.building_address_with_zip||d.building_address_with_zip_code||'POPS')+'</b><br>'+
+          '<span style="color:#8b93a0">'+(d.public_space_type||'')+(d.hour_of_access_required?' · '+d.hour_of_access_required:'')+'</span><br>'+
+          '<span style="font-size:10.5px;color:#8b93a0">NYC Open Data · POPS registry</span>');
+        m.addTo(popsLayer);
+      });
+      return {n:n, thru:thru};
+  };
+  // 1) local snapshot (created by scripts/fetch_pops.mjs) → 2) live Socrata → 3) offline
+  fetch('data/pops.json')
+    .then(r=>{ if(!r.ok) throw new Error('no snapshot'); return r.json(); })
+    .then(rows=>{
+      const s=render(rows.data||rows);
+      line.innerHTML='POPS registry: <span class="live">'+s.n+' spaces</span> · '+s.thru+' arcade/through-block · <span style="color:var(--dim)">local snapshot'+(rows.fetched?' '+rows.fetched.slice(0,10):'')+'</span>';
+    })
+    .catch(()=>
+      fetch('https://data.cityofnewyork.us/resource/rvih-nhyn.json?$limit=1200&$where=borough_name=%27Manhattan%27')
+        .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(rows=>{
+          const s=render(rows);
+          line.innerHTML='POPS registry: <span class="live">'+s.n+' spaces live</span> · '+s.thru+' arcade/through-block type';
+        })
+        .catch(()=>{ line.textContent='POPS registry: offline (no snapshot, API unreachable) — seed layer only'; })
+    );
+}
+
+/* ---------- weather (Open-Meteo, keyless) ---------- */
+function fetchWeather(){
+  const line=document.getElementById('wxLine');
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=40.758&longitude=-73.978&current=temperature_2m,precipitation,weather_code&temperature_unit=fahrenheit&timezone=America%2FNew_York')
+    .then(r=>r.json())
+    .then(j=>{
+      const c=j.current;
+      const wet=c.precipitation>0.01 || [51,53,55,61,63,65,66,67,71,73,75,80,81,82,85,86,95,96,99].indexOf(c.weather_code)>=0;
+      state.raining=wet;
+      line.textContent='weather: '+Math.round(c.temperature_2m)+'°F · '+(wet?'precipitating':'dry');
+      document.getElementById('shelter').style.display=wet?'block':'none';
+      if(wet) refreshMap();
+    })
+    .catch(()=>{ line.textContent='weather: unavailable'; });
+}
+
+/* ---------- UI: chips, list, detail, dial ---------- */
+const chipsEl=document.getElementById('chips');
+Object.keys(CATS).forEach(k=>{
+  const v=CATS[k];
+  const b=document.createElement('button'); b.className='chip'; b.setAttribute('aria-pressed','true');
+  b.innerHTML='<span class="dot" style="background:'+v.color+'"></span>'+v.label;
+  b.onclick=()=>{ state.activeCats.has(k)?state.activeCats.delete(k):state.activeCats.add(k);
+    b.classList.toggle('off'); b.setAttribute('aria-pressed',state.activeCats.has(k)); refreshMap(); };
+  chipsEl.appendChild(b);
+});
+
+function keyable(sw){
+  sw.addEventListener('keydown',e=>{
+    if(e.key===' '||e.key==='Enter'){ e.preventDefault(); sw.click(); }
+  });
+}
+const popsSwitch=document.getElementById('popsSwitch');
+popsSwitch.onclick=function(){
+  state.popsOn=!state.popsOn; this.classList.toggle('on');
+  this.setAttribute('aria-checked',state.popsOn);
+  syncAuxLayers();
+};
+keyable(popsSwitch);
+const candSwitch=document.getElementById('candSwitch');
+candSwitch.onclick=function(){
+  state.candOn=!state.candOn; this.classList.toggle('on');
+  this.setAttribute('aria-checked',state.candOn);
+  syncAuxLayers();
+};
+keyable(candSwitch);
+const darkSwitch=document.getElementById('darkSwitch');
+darkSwitch.onclick=function(){
+  const d=!darkNow;
+  try{ localStorage.setItem(THEME_KEY, d?'1':'0'); }catch(e){}
+  applyTheme(d);
+};
+keyable(darkSwitch);
+
+/* ---------- desktop ⇄ mobile layout ---------- */
+const LAYOUT_KEY='cutthru.layout';   // 'auto' | 'mobile' | 'desktop'
+let layoutPref=localStorage.getItem(LAYOUT_KEY)||'auto';
+const layoutMobile=()=> layoutPref==='auto' ? innerWidth<760 : layoutPref==='mobile';
+function bladeArrow(){
+  const hidden=document.getElementById('blade').classList.contains('hidden');
+  const m=document.body.classList.contains('mobile');
+  document.getElementById('bladeToggle').textContent = m ? (hidden?'▴':'▾') : (hidden?'›':'‹');
+}
+function applyLayout(){
+  const m=layoutMobile();
+  document.body.classList.toggle('mobile',m);
+  const sw=document.getElementById('layoutSwitch');
+  sw.classList.toggle('on',m); sw.setAttribute('aria-checked',m);
+  bladeArrow();
+  if(map) setTimeout(()=>map.invalidateSize(),350);
+}
+const layoutSwitch=document.getElementById('layoutSwitch');
+layoutSwitch.onclick=()=>{
+  layoutPref = layoutMobile() ? 'desktop' : 'mobile';
+  try{ localStorage.setItem(LAYOUT_KEY,layoutPref); }catch(e){}
+  applyLayout();
+};
+keyable(layoutSwitch);
+window.addEventListener('resize',()=>{ if(layoutPref==='auto') applyLayout(); });
+
+function renderList(){
+  const el=document.getElementById('list'); el.innerHTML='';
+  if(dataOffline){
+    el.innerHTML='<div class="empty">No shortcut data. Browsers block fetch() over file:// —<br>'+
+      'run <b>python3 -m http.server 8000</b> in this folder<br>and open http://localhost:8000</div>';
+    document.getElementById('count').textContent='';
+    return;
+  }
+  const q=state.query.trim().toLowerCase();
+  const items=SEEDS.filter(s=>state.activeCats.has(s.cat))
+    .filter(s=>!q || (s.name+' '+s.cross+' '+s.note).toLowerCase().includes(q))
+    .sort(userLoc
+      ? (a,b)=>seedDist(a)-seedDist(b)   // near-me mode: closest first
+      : (a,b)=>((isOpen(b)?1:0)-(isOpen(a)?1:0))||(adjustedRel(b)-adjustedRel(a)));
+  document.getElementById('count').textContent='('+items.length+')';
+  cardEls={};
+  if(!items.length){
+    el.innerHTML='<div class="empty">Nothing matches'+(q?' “'+state.query.trim()+'”':'')+' with the current category filters.</div>';
+    updateNearLine();
+    return;
+  }
+  items.forEach(s=>{
+    const open=isOpen(s);
+    const d=document.createElement('div'); d.className='card'+(open?'':' closedNow');
+    d.innerHTML='<h3><span class="cd" style="background:'+CATS[s.cat].color+'"></span>'+s.name+
+      (open?' <span class="badge open">open</span>':' <span class="badge shut">closed</span>')+
+      (s.gk?' <span class="badge gk">gatekeeper</span>':'')+'</h3>'+
+      '<p>'+(userLoc?fmtDist(seedDist(s))+' · ':'')+hoursLabel(s)+' · confidence '+Math.round(adjustedRel(s)*100)+'%'+(s.verified?'':' · UNVERIFIED')+'</p>';
+    d.onclick=()=>selectShortcut(s.id);
+    d.onmouseenter=()=>setHover(s.id);
+    d.onmouseleave=()=>setHover(null);
+    cardEls[s.id]=d;
+    el.appendChild(d);
+  });
+  if(state.selected && cardEls[state.selected]) styleSeed(state.selected);
+  updateNearLine();
+}
+
+/* ---------- near me ---------- */
+let userLoc=null, userMarker=null;
+const distMeters=(a,b)=>{ // [lat,lng]
+  const R=6371000,t=Math.PI/180,dLat=(b[0]-a[0])*t,dLng=(b[1]-a[1])*t;
+  const h=Math.sin(dLat/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+};
+const fmtDist=m=> m<950 ? Math.round(m/10)*10+'m' : (m/1609).toFixed(1)+'mi';
+function seedDist(s){ const m=s.path[Math.floor(s.path.length/2)]; return distMeters(userLoc,[m[1],m[0]]); }
+function updateNearLine(){
+  const el=document.getElementById('nearLine');
+  if(!userLoc){ if(el.dataset.locmsg!=='1') el.textContent=''; return; }
+  el.dataset.locmsg='';
+  const near=SEEDS.filter(s=>seedDist(s)<=400);
+  el.innerHTML='near you: <span class="live">'+near.length+' cuts within 400m</span> · '+near.filter(isOpen).length+' passable at dial time';
+}
+function locateMe(){
+  const btn=document.querySelector('.locbtn');
+  const el=document.getElementById('nearLine');
+  if(userLoc){                      // second tap = off
+    userLoc=null;
+    if(userMarker){ map.removeLayer(userMarker); userMarker=null; }
+    btn.classList.remove('active'); el.textContent=''; el.dataset.locmsg='';
+    renderList(); return;
+  }
+  if(!navigator.geolocation){ el.textContent='location: not supported by this browser'; el.dataset.locmsg='1'; return; }
+  el.textContent='location: acquiring…'; el.dataset.locmsg='1';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    userLoc=[pos.coords.latitude,pos.coords.longitude];
+    userMarker=L.layerGroup([
+      L.circle(userLoc,{radius:Math.min(pos.coords.accuracy||50,150),color:'#c79a3b',weight:1,opacity:.5,fillColor:'#c79a3b',fillOpacity:.08}),
+      L.circleMarker(userLoc,{radius:7,color:'#fff',weight:2.5,fillColor:'#c79a3b',fillOpacity:1})
+    ]).addTo(map);
+    btn.classList.add('active');
+    map.flyTo(userLoc, Math.max(map.getZoom(),16), {duration:.8});
+    renderList();
+  },err=>{
+    el.textContent='location: '+(err.code===1?'permission denied':'unavailable')+' — list unchanged';
+    el.dataset.locmsg='1';
+  },{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+}
+document.getElementById('search').addEventListener('input',function(){
+  state.query=this.value; renderList();
+});
+
+function selectShortcut(id, fly=true){
+  const s=SEEDS.find(x=>x.id===id); if(!s) return;
+  setSelected(id);
+  const mid=s.path[Math.floor(s.path.length/2)];
+  if(map && fly) map.flyTo([mid[1],mid[0]], Math.max(map.getZoom(),16), {duration:.8});
+  const open=isOpen(s); const c=CATS[s.cat];
+  const v=state.verifies[id]||{y:0,n:0};
+  const rel=adjustedRel(s);
+  document.getElementById('detailBody').innerHTML=
+    '<div class="cat" style="color:'+c.color+'">'+c.label+'</div>'+
+    '<h2>'+s.name+'</h2>'+
+    '<div class="sub">'+s.cross+'</div>'+
+    '<div style="font-size:11px;color:var(--dim);display:flex;justify-content:space-between">'+
+      '<span>CONFIDENCE</span><span style="font-family:\'IBM Plex Mono\'">'+Math.round(rel*100)+'%</span></div>'+
+    '<div class="meter"><i style="width:'+(rel*100)+'%;background:'+(rel>=.8?'#0e7a5f':rel>=.6?'#c7811f':'#c0392b')+'"></i></div>'+
+    '<div class="kv"><b>Status</b><span style="color:'+(open?'#5bc4a4':'var(--dim)')+'">'+(open?'OPEN':'CLOSED')+' · '+effHour().day+' '+fmtH(effHour().h)+'</span></div>'+
+    '<div class="kv"><b>Hours</b><span>'+hoursLabel(s)+'</span></div>'+
+    '<div class="kv"><b>Last verified</b><span>'+(s.verified||'never — you could be first')+'</span></div>'+
+    '<div class="kv"><b>Field reports</b><span>✓ '+v.y+' · ✗ '+v.n+'</span></div>'+
+    '<p class="note">'+s.note+'</p>'+
+    (s.gk?'<div class="warn"><b>Discretionary passage.</b> Access depends on staff at the door. Be brisk, look like you belong, and take a denial gracefully — reports of refusals lower this line\'s confidence for everyone.</div>':'')+
+    '<div class="vrow">'+
+      '<button class="vbtn yes" onclick="report(\''+id+'\',true)">✓ Walked through today</button>'+
+      '<button class="vbtn no" onclick="report(\''+id+'\',false)">✗ Turned away</button>'+
+    '</div>'+
+    '<div class="approx">geometry approximate · desire line, not survey<br>reports are stored in this browser only; Phase 2 POSTs to the verification API</div>';
+  document.getElementById('detail').style.display='block';
+}
+window.report=function(id,ok){
+  const v=state.verifies[id]=state.verifies[id]||{y:0,n:0};
+  ok?v.y++:v.n++;
+  saveReports();                 // base rel stays pristine; adjustedRel() applies reports
+  selectShortcut(id, false); refreshMap();
+};
+document.getElementById('closeDetail').onclick=()=>document.getElementById('detail').style.display='none';
+document.getElementById('bladeToggle').onclick=function(){
+  document.getElementById('blade').classList.toggle('hidden');
+  bladeArrow();
+};
+
+/* dial: any day of the week, any time of day */
+const slider=document.getElementById('hourSlider');
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const dayRow=document.getElementById('dayRow');
+DAYS.forEach(d=>{
+  const b=document.createElement('button'); b.className='dayb'; b.textContent=d.toUpperCase();
+  b.setAttribute('role','radio');
+  b.onclick=()=>{ state.day = (state.day===d) ? null : d;   // click active day again → back to today
+    dialChanged(); };
+  dayRow.appendChild(b);
+});
+function dialChanged(){
+  syncDial(); refreshMap();
+  if(state.selected) selectShortcut(state.selected, false);  // refresh detail only — don't move the camera
+}
+function syncDial(){
+  const eh=effHour();
+  const isLive = state.hour===null && state.day===null;
+  document.getElementById('dialTime').textContent=(isLive?'NOW · ':'')+eh.day+' '+fmtH(eh.h);
+  if(state.hour===null) slider.value=Math.round(eh.h*4);
+  [...dayRow.children].forEach((b,i)=>{
+    const on = DAYS[i]===eh.day;
+    b.classList.toggle('on',on); b.setAttribute('aria-checked',on);
+  });
+}
+slider.addEventListener('input',()=>{ state.hour=slider.value/4; dialChanged(); });
+document.getElementById('dialNow').onclick=()=>{ state.hour=null; state.day=null; dialChanged(); };
+
+/* clock */
+function tick(){ document.getElementById('clockLine').textContent='NYC · '+nowNY();
+  if(state.hour===null) syncDial(); }
+tick(); setInterval(tick,30000);
+setInterval(()=>{ if(state.hour===null) refreshMap(); },60000);
+
+/* boot */
+loadReports();
+applyLayout();
+if(initMap()){ fetchPOPS(); fetchCandidates(); }
+else { document.getElementById('candLine').textContent='candidates: map offline'; }
+fetchShortcuts();               // calls refreshMap()/renderList() when settled
+fetchWeather();
+syncDial();
+</script>
+</body>
+</html>
